@@ -3,6 +3,12 @@
    iranexpedia.ir — design tokens + components
    Light theme only. Logical properties throughout so the same stylesheet
    serves the Persian (RTL) and English (LTR) builds.
+
+   Palette: the Kashi set — lapis (lajevard) as the structural colour,
+   terracotta as the single hot accent, faqofi turquoise for status, all laid
+   on hand-made paper. Derived from the brand mark so the site and the logo
+   agree. Signature devices (kilim band, girih lattice, pointed arch) live in
+   tile.css.
    ========================================================================== */
 
 /* --- Fonts ---------------------------------------------------------------- */
@@ -18,30 +24,47 @@
 /* --- Design tokens ------------------------------------------------------- */
 
 :root {
-  /* Surfaces — light blue paper */
-  --bg: #f3f7fc;
-  --surface: #ffffff;
-  --tint: #eaf2f9;
-  --tint-warm: #eef5fb;
-  --border: #d4e3f0;
-  --border-strong: #bfd4e6;
+  /* Surfaces — hand-made paper, warm rather than blue-white */
+  --bg: #f4eee2;
+  --surface: #fffcf4;
+  --tint: #ece2d0;
+  --tint-warm: #e6ddca;
+  --border: #ded0b6;
+  --border-strong: #c8b593;
 
-  /* Text */
-  --text: #1a2433;
-  --text-muted: #4a5d73;
-  --text-subtle: #6a7e94;
-  --text-on-accent: #ffffff;
+  /* Text — warm ink */
+  --text: #241c12;
+  --text-muted: #6b5c46;
+  --text-subtle: #8b7a61;
+  --text-on-accent: #fffcf4;
 
-  /* One accent: light professional blue */
-  --accent: #4a8ec8;
-  --accent-hover: #3478b3;
-  --accent-mid: #6aa3d4;
-  --accent-soft: #cfe3f4;
-  --accent-softer: #e7f2fb;
-  --accent-ring: rgba(74, 142, 200, 0.18);
+  /* Lapis (lajevard): the structural colour of the whole identity */
+  --accent: #1f3c78;
+  --accent-hover: #16294f;
+  --accent-mid: #40639f;
+  --accent-soft: #c3cfe4;
+  --accent-softer: #e7ebf3;
+  --accent-ring: rgba(31, 60, 120, 0.2);
+
+  /* Terracotta (sadaf): the one hot accent — numerals, kilim, rules */
+  --hot: #b4491f;
+  --hot-deep: #8c3614;
+  --hot-mid: #cd784a;
+  --hot-soft: #e6c8b3;
+  --hot-softer: #f3e4d8;
+
+  /* Faqofi turquoise: status and positive marks only */
+  --firoza: #0f7c8c;
+  --firoza-soft: #cbe4e7;
+
+  /* Deep band: the lapis field the lattice is drawn on */
+  --deep: #14264e;
+  --deep-2: #1b3160;
+  --on-deep: #f2ead9;
+  --on-deep-muted: rgba(242, 234, 217, 0.72);
 
   /* Feedback */
-  --success: #15803d;
+  --success: #0f7c8c;
   --warn: #b45309;
 
   /* Spacing — 8px grid */
@@ -53,27 +76,32 @@
   --space-6: 4rem;
   --space-7: 6rem;
 
-  /* Type scale */
+  /* Type scale — display goes much further than the body */
   --step--1: clamp(0.8rem, 0.78rem + 0.1vw, 0.86rem);
   --step-0: clamp(0.94rem, 0.91rem + 0.12vw, 1rem);
   --step-1: clamp(1.06rem, 1.02rem + 0.22vw, 1.18rem);
-  --step-2: clamp(1.22rem, 1.12rem + 0.4vw, 1.42rem);
-  --step-3: clamp(1.42rem, 1.22rem + 0.75vw, 1.9rem);
-  --step-4: clamp(1.7rem, 1.4rem + 1.3vw, 2.45rem);
-  --step-5: clamp(2.05rem, 1.55rem + 2vw, 3.1rem);
+  --step-2: clamp(1.24rem, 1.13rem + 0.44vw, 1.48rem);
+  --step-3: clamp(1.5rem, 1.24rem + 0.9vw, 2.05rem);
+  --step-4: clamp(1.85rem, 1.42rem + 1.6vw, 2.8rem);
+  --step-5: clamp(2.3rem, 1.6rem + 2.6vw, 3.7rem);
+  --step-6: clamp(3rem, 1.9rem + 4.4vw, 5.4rem);
 
-  /* Radii + shadows */
-  --radius-sm: 8px;
-  --radius: 12px;
-  --radius-lg: 14px;
+  /* Radii + shadows — crisp courses of tile, not soft plastic */
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 10px;
   --radius-pill: 999px;
-  --shadow-sm: 0 1px 2px rgba(27, 26, 23, 0.04), 0 1px 3px rgba(27, 26, 23, 0.05);
-  --shadow: 0 2px 4px rgba(27, 26, 23, 0.04), 0 10px 28px rgba(27, 26, 23, 0.06);
-  --shadow-lg: 0 4px 8px rgba(27, 26, 23, 0.04), 0 22px 48px rgba(27, 26, 23, 0.1);
+  --shadow-sm: 0 1px 0 rgba(36, 28, 18, 0.06);
+  --shadow: 0 1px 0 rgba(36, 28, 18, 0.05), 0 14px 26px -20px rgba(36, 28, 18, 0.45);
+  --shadow-lg: 0 2px 0 rgba(36, 28, 18, 0.05), 0 26px 44px -28px rgba(20, 38, 78, 0.5);
+
+  /* Arch: the pointed-topped frame, mirrored automatically by logical corners */
+  --arch: 48% 48% var(--radius-sm) var(--radius-sm) / 26% 26% var(--radius-sm) var(--radius-sm);
 
   --font: 'Vazirmatn', 'Tahoma', 'Segoe UI', system-ui, sans-serif;
-  --header-h: 64px;
-  --container: 1080px;
+  --header-h: 68px;
+  --container: 1140px;
 }
 
 /* --- Reset -------------------------------------------------------------- */
@@ -1658,57 +1686,49 @@ ol {
   display: none;
 }
 
-/* --- Scroll reveal ----------------------------------------------------- */
+/* --- Scroll reveal -----------------------------------------------------
 
-.js .scroll-in,
-.js .reveal,
-.js .story-hero .story-kicker,
-.js .story-hero h1,
-.js .story-hero-support,
-.js .story-hero .story-price,
-.js .story-hero-actions,
-.js .story-scroll,
-.js .story-chapter .story-emotion,
-.js .story-head,
-.js .story-after,
-.js .story-bridge,
-.js .is-overwhelm > .story-shell > h2,
-.js .is-reveal .story-kicker,
-.js .is-reveal h2,
-.js .is-reveal .story-price,
-.js .is-reveal .story-lead,
-.js .is-reveal .story-hero-actions,
-.js .is-reveal .story-collapse-label,
-.js .hero .eyebrow,
-.js .hero h1,
-.js .hero .lead,
-.js .hero .btn-row,
-.js .hero .check-list,
-.js .hero-visual,
-.js .channel-pills,
-.js .parallel-card,
-.js .hero-page h1,
-.js .hero-page .lead,
-.js .section-head,
-.js .card,
-.js .process-list > li,
-.js .faq-list details,
-.js .form-card,
-.js .cta-band,
-.js .cta-inline,
-.js .testimonial-stage,
-.js .testimonial-dots,
-.js .product-frame,
-.js .contact-option,
-.js .trust-item,
-.js .industry-row,
-.js .post-card,
-.js .category-nav,
-.js .prose > p,
-.js .prose > h2,
-.js .prose > ul,
-.js .prose > ol,
-.js .prose > blockquote {
+   Gated on .scroll-in-on, which site.js adds once the observer is wired up —
+   never on .js. A script error must not be able to blank every section, and
+   an earlier version of this file shipped exactly that bug.
+   ========================================================================== */
+
+.scroll-in-on .scroll-in,
+.scroll-in-on .reveal,
+.scroll-in-on .ix-mark,
+.scroll-in-on .ix-hero-chips,
+.scroll-in-on .ix-facts,
+.scroll-in-on .ix-industries,
+.scroll-in-on .ix-arch-frame,
+.scroll-in-on .hero .eyebrow,
+.scroll-in-on .hero h1,
+.scroll-in-on .hero .lead,
+.scroll-in-on .hero .btn-row,
+.scroll-in-on .hero .check-list,
+.scroll-in-on .hero-visual,
+.scroll-in-on .channel-pills,
+.scroll-in-on .hero-page h1,
+.scroll-in-on .hero-page .lead,
+.scroll-in-on .section-head,
+.scroll-in-on .card,
+.scroll-in-on .process-list > li,
+.scroll-in-on .faq-list details,
+.scroll-in-on .form-card,
+.scroll-in-on .cta-band,
+.scroll-in-on .cta-inline,
+.scroll-in-on .testimonial-stage,
+.scroll-in-on .testimonial-dots,
+.scroll-in-on .product-frame,
+.scroll-in-on .contact-option,
+.scroll-in-on .trust-item,
+.scroll-in-on .industry-row,
+.scroll-in-on .post-card,
+.scroll-in-on .category-nav,
+.scroll-in-on .prose > p,
+.scroll-in-on .prose > h2,
+.scroll-in-on .prose > ul,
+.scroll-in-on .prose > ol,
+.scroll-in-on .prose > blockquote {
   opacity: 0;
   transform: translate3d(0, 1.35rem, 0);
   transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
@@ -1716,12 +1736,18 @@ ol {
   transition-delay: var(--scroll-delay, 0ms);
 }
 
-.js .is-in,
-.js .reveal.is-visible,
-.no-js .reveal,
-.no-js .scroll-in {
+.scroll-in-on .is-in,
+.scroll-in-on .reveal.is-visible {
   opacity: 1 !important;
   transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-in-on .scroll-in,
+  .scroll-in-on .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* --- Responsive -------------------------------------------------------- */
@@ -1898,13 +1924,13 @@ ol {
   margin-block: var(--space-2);
   padding: var(--space-2);
   border-radius: var(--radius-sm);
-  background: #1a2433;
-  color: #fff;
+  background: var(--deep);
+  color: var(--on-deep);
 }
 
 .contract-toolbar p {
   margin: 0;
-  color: #d4e3f0;
+  color: var(--on-deep-muted);
   font-size: var(--step--1);
 }
 
@@ -2093,9 +2119,681 @@ ol {
 
 
 /* ==========================================================================
-   landing.css — the corporate homepage (body.is-landing) and product pages.
-   Written with logical properties so RTL and LTR share one stylesheet.
-   Design tokens come from site.css; nothing here redefines them.
+   tile.css — the Kashi identity layer, applied to every iranexpedia.ir page.
+
+   Loaded after site.css on purpose: site.css defines the parts, this file
+   decides what the site looks like. Three devices carry the identity and they
+   are always used together, so a new page cannot accidentally look generic:
+
+   1. kilim   — a repeating stepped-diamond course that closes a band
+   2. girih   — a thin diagonal lattice drawn on the lapis field
+   3. tile    — surfaces meet on a shared 1px grout line instead of floating
+                as rounded cards with shadows
+
+   All three are RTL-safe: the motifs are symmetric and only logical
+   properties are used.
+   ========================================================================== */
+
+/* --- 1. kilim course ----------------------------------------------------- */
+
+.kilim {
+  block-size: 14px;
+  background-color: var(--surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M0 14 7 0l7 14z' fill='%231f3c78'/%3E%3Cpath d='M14 14 21 0l7 14z' fill='%23b4491f'/%3E%3Cpath d='M7 14 14 7l7 7z' fill='%23e6c8b3'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-size: 28px 14px;
+  background-position: center;
+}
+
+.kilim.is-tight {
+  block-size: 8px;
+  background-size: 16px 8px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='8' viewBox='0 0 16 8'%3E%3Cpath d='M0 8 4 0l4 8z' fill='%231f3c78'/%3E%3Cpath d='M8 8 12 0l4 8z' fill='%23b4491f'/%3E%3C/svg%3E");
+}
+
+.kilim.is-deep {
+  background-color: var(--deep);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M0 14 7 0l7 14z' fill='%23f2ead9'/%3E%3Cpath d='M14 14 21 0l7 14z' fill='%23cd784a'/%3E%3Cpath d='M7 14 14 7l7 7z' fill='%2314264e'/%3E%3C/svg%3E");
+}
+
+/* --- 2. girih lattice on the lapis field --------------------------------- */
+
+.field-deep {
+  position: relative;
+  background-color: var(--deep);
+  background-image:
+    repeating-linear-gradient(45deg, rgba(242, 234, 217, 0.07) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(-45deg, rgba(242, 234, 217, 0.07) 0 1px, transparent 1px 26px),
+    radial-gradient(70rem 34rem at 80% -20%, rgba(64, 99, 159, 0.55), transparent 70%);
+  color: var(--on-deep);
+}
+
+.field-deep h1,
+.field-deep h2,
+.field-deep h3,
+.field-deep .lead {
+  color: var(--on-deep);
+}
+
+.field-deep p,
+.field-deep .muted {
+  color: var(--on-deep-muted);
+}
+
+/* eight-point star hint, only where a band wants a second rhythm */
+.field-deep::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(230, 200, 179, 0.16) 1.4px, transparent 1.5px);
+  background-size: 52px 52px;
+  pointer-events: none;
+}
+
+.field-deep > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* --- 3. tile wall: surfaces that share their grout line ------------------ */
+
+.tile-wall {
+  display: grid;
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.tile-wall > * {
+  background: var(--surface);
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.tile-wall > *:hover {
+  background: var(--hot-softer);
+  box-shadow: none;
+  transform: none;
+}
+
+/* --- arch ---------------------------------------------------------------- */
+
+.arch {
+  border-radius: var(--arch);
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   Chrome, retinted
+   ========================================================================== */
+
+body {
+  background-color: var(--bg);
+  background-image: radial-gradient(rgba(36, 28, 18, 0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+  background-position: 12px 12px;
+  line-height: 1.8;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.24;
+}
+
+h1 {
+  font-size: var(--step-5);
+}
+
+h2 {
+  font-size: var(--step-3);
+}
+
+:focus-visible {
+  outline-color: var(--hot);
+}
+
+::selection {
+  background: var(--hot-soft);
+  color: var(--text);
+}
+
+.eyebrow {
+  color: var(--hot);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  font-size: var(--step--1);
+}
+
+.eyebrow::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--hot);
+  rotate: 45deg;
+}
+
+.section {
+  padding-block: clamp(2.5rem, 6vw, 4.25rem);
+}
+
+.section-tint {
+  background: var(--tint);
+  border-block: 1px solid var(--border);
+}
+
+.section-warm {
+  background: var(--hot-softer);
+  border-block: 1px solid var(--border);
+}
+
+/* --- buttons: crisp, no lift -------------------------------------------- */
+
+.btn {
+  border-radius: var(--radius-xs);
+  font-weight: 700;
+  letter-spacing: 0.005em;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.btn-primary {
+  background: var(--accent);
+  box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.28);
+}
+
+.btn-primary:hover {
+  background: var(--accent-hover);
+  box-shadow: inset 0 -2px 0 var(--hot);
+}
+
+.btn-secondary {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  box-shadow: inset 0 -2px 0 var(--hot-soft);
+}
+
+.btn-quiet:hover {
+  background: var(--hot-softer);
+}
+
+.link-arrow {
+  color: var(--accent);
+  border-block-end: 1px solid var(--hot-soft);
+}
+
+.link-arrow:hover {
+  border-block-end-color: var(--hot);
+}
+
+/* --- cards -------------------------------------------------------------- */
+
+.card {
+  border-radius: var(--radius);
+  box-shadow: inset 0 -3px 0 var(--tint);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.card:hover,
+.card-link:hover {
+  border-color: var(--accent-soft);
+  box-shadow: inset 0 -3px 0 var(--hot), 0 0 0 3px var(--hot-softer);
+  transform: none;
+}
+
+.icon-tile {
+  width: 42px;
+  height: 42px;
+  background: var(--hot-softer);
+  color: var(--hot-deep);
+  clip-path: polygon(22% 0, 78% 0, 100% 22%, 100% 78%, 78% 100%, 22% 100%, 0 78%, 0 22%);
+  border-radius: 0;
+}
+
+.check-list li::before {
+  width: 15px;
+  height: 15px;
+  border-radius: 3px;
+  background: var(--firoza)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fffcf4' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E")
+    center / 10px no-repeat;
+}
+
+.arrow-list li::before {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--hot);
+  rotate: 45deg;
+}
+
+/* --- header ------------------------------------------------------------- */
+
+.site-header {
+  background: rgba(255, 252, 244, 0.94);
+  border-block-end: 1px solid var(--border);
+  box-shadow: 0 1px 0 rgba(36, 28, 18, 0.03);
+}
+
+.is-landing .site-header::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -14px;
+  block-size: 14px;
+  background-color: var(--deep);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M0 14 7 0l7 14z' fill='%23f2ead9'/%3E%3Cpath d='M14 14 21 0l7 14z' fill='%23cd784a'/%3E%3Cpath d='M7 14 14 7l7 7z' fill='%2314264e'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  pointer-events: none;
+}
+
+.site-nav a:not(.btn) {
+  font-weight: 600;
+  border-block-end-width: 3px;
+}
+
+.site-nav a[aria-current='page'] {
+  color: var(--hot);
+  border-block-end-color: var(--hot);
+}
+
+.lang-toggle {
+  border-radius: var(--radius-xs);
+}
+
+.header-phone {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+}
+
+.header-phone:hover {
+  border-color: var(--hot);
+  color: var(--hot);
+}
+
+.nav-toggle {
+  border-radius: var(--radius-xs);
+}
+
+/* --- hero --------------------------------------------------------------- */
+
+.hero {
+  background: radial-gradient(60rem 30rem at 82% -12%, var(--hot-softer), transparent 70%),
+    radial-gradient(45rem 25rem at 4% 8%, var(--tint), transparent 65%);
+  border-block-end: 1px solid var(--border);
+}
+
+.hero-page {
+  background: radial-gradient(55rem 26rem at 90% -20%, var(--hot-softer), transparent 70%);
+}
+
+.hero h1 {
+  font-size: var(--step-5);
+  letter-spacing: -0.035em;
+}
+
+.hero-note {
+  padding-inline-start: var(--space-2);
+  border-inline-start: 3px solid var(--hot-soft);
+}
+
+.product-frame {
+  padding: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 0 0 4px var(--surface), 0 0 0 5px var(--border);
+}
+
+.product-frame svg {
+  border-radius: var(--radius-sm);
+}
+
+.product-caption {
+  color: var(--text-subtle);
+  letter-spacing: 0.01em;
+}
+
+/* --- trust strip -------------------------------------------------------- */
+
+.trust-item {
+  border-inline-start: 3px solid var(--hot-soft);
+  padding-block: var(--space-1);
+}
+
+.trust-value {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+.industry-row li {
+  border-radius: var(--radius-xs);
+  background: var(--surface);
+}
+
+/* --- pricing ------------------------------------------------------------ */
+
+.price-card {
+  border-radius: var(--radius);
+  box-shadow: inset 0 -3px 0 var(--tint);
+}
+
+.price-card.is-featured {
+  background: var(--deep);
+  background-image: repeating-linear-gradient(45deg, rgba(242, 234, 217, 0.06) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(-45deg, rgba(242, 234, 217, 0.06) 0 1px, transparent 1px 26px);
+  border-color: var(--deep);
+  color: var(--on-deep);
+  box-shadow: inset 0 -3px 0 var(--hot);
+}
+
+.price-card.is-featured h3,
+.price-card.is-featured .price-value {
+  color: var(--on-deep);
+}
+
+.price-card.is-featured .check-list li {
+  color: var(--on-deep-muted);
+}
+
+.price-card.is-featured .btn-secondary {
+  background: transparent;
+  border-color: rgba(242, 234, 217, 0.4);
+  color: var(--on-deep);
+}
+
+.price-value {
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+/* --- cta band ----------------------------------------------------------- */
+
+.cta-band {
+  position: relative;
+  background-color: var(--deep);
+  background-image: repeating-linear-gradient(45deg, rgba(242, 234, 217, 0.07) 0 1px, transparent 1px 26px),
+    repeating-linear-gradient(-45deg, rgba(242, 234, 217, 0.07) 0 1px, transparent 1px 26px);
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 1px rgba(242, 234, 217, 0.14), inset 0 -4px 0 var(--hot);
+  color: var(--on-deep);
+}
+
+.cta-band h2,
+.cta-band p {
+  color: var(--on-deep);
+}
+
+.cta-band .btn-primary {
+  background: var(--hot);
+  color: #fffdf7;
+}
+
+.cta-band .btn-primary:hover {
+  background: var(--hot-deep);
+}
+
+.cta-inline {
+  background: var(--hot-softer);
+  border-color: var(--hot-soft);
+  border-radius: var(--radius);
+}
+
+/* --- prose -------------------------------------------------------------- */
+
+.prose h2 {
+  padding-block-end: var(--space-1);
+  border-block-end: 1px solid var(--border);
+}
+
+.prose blockquote {
+  background: var(--hot-softer);
+  border-inline-start: 4px solid var(--hot);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  color: var(--text);
+}
+
+.prose code {
+  background: var(--tint);
+  border-radius: var(--radius-xs);
+}
+
+/* --- forms -------------------------------------------------------------- */
+
+.field input,
+.field textarea,
+.field select {
+  border-radius: var(--radius-xs);
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--hot-softer);
+}
+
+.form-card {
+  border-radius: var(--radius);
+  box-shadow: inset 0 -3px 0 var(--tint);
+}
+
+/* Rule 5: hairline courses, never blurred lifts. These two surfaces kept the old
+   soft-UI shadow and one oversized radius from site.css. */
+.testimonial-slide,
+.contract-paper {
+  border-radius: var(--radius);
+  box-shadow: inset 0 -3px 0 var(--tint);
+}
+
+.contract-paper {
+  border-inline-start: 3px solid var(--hot);
+}
+
+/* The testimonial slider moves on the physical X axis, so in RTL it has to enter
+   from the right and leave to the left. */
+[dir='rtl'] .testimonial-slide {
+  transform: translateX(110%);
+}
+
+[dir='rtl'] .testimonial-slide.is-enter {
+  animation-name: slideInFromRight;
+}
+
+[dir='rtl'] .testimonial-slide.is-exit {
+  animation-name: slideOutToLeft;
+}
+
+@keyframes slideInFromRight {
+  from {
+    opacity: 0;
+    transform: translateX(110%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOutToLeft {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-110%);
+  }
+}
+
+/* --- footer ------------------------------------------------------------- */
+
+.site-footer {
+  background-color: var(--deep);
+  background-image: repeating-linear-gradient(45deg, rgba(242, 234, 217, 0.05) 0 1px, transparent 1px 30px),
+    repeating-linear-gradient(-45deg, rgba(242, 234, 217, 0.05) 0 1px, transparent 1px 30px);
+  border-block-start: 0;
+  color: var(--on-deep-muted);
+}
+
+.site-footer::before {
+  content: '';
+  display: block;
+  block-size: 14px;
+  margin-block-end: var(--space-4);
+  background-color: var(--deep);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='14' viewBox='0 0 28 14'%3E%3Cpath d='M0 14 7 0l7 14z' fill='%23f2ead9'/%3E%3Cpath d='M14 14 21 0l7 14z' fill='%23cd784a'/%3E%3Cpath d='M7 14 14 7l7 7z' fill='%2314264e'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+}
+
+.site-footer h4,
+.footer-grid h4 {
+  color: var(--on-deep);
+  letter-spacing: 0.04em;
+  font-size: var(--step--1);
+  text-transform: none;
+}
+
+.site-footer a {
+  color: var(--on-deep-muted);
+}
+
+.site-footer a:hover {
+  color: var(--hot-mid);
+}
+
+.footer-about p,
+.footer-bottom {
+  color: var(--on-deep-muted);
+}
+
+.footer-bottom {
+  border-block-start: 1px solid rgba(242, 234, 217, 0.16);
+}
+
+.action-bar {
+  background: rgba(20, 38, 78, 0.96);
+  border-block-start: 1px solid var(--hot);
+  color: var(--on-deep);
+}
+
+/* --- status marks ------------------------------------------------------- */
+
+.is-featured .eyebrow,
+.eyebrow.is-hot {
+  color: var(--hot-mid);
+}
+
+.placeholder-value {
+  color: var(--hot-deep);
+}
+
+@media (max-width: 720px) {
+  .tile-wall {
+    border-radius: var(--radius-sm);
+  }
+}
+
+/* --- faint numerals ------------------------------------------------------ */
+
+/* Both are decorative watermarks: legible as a shape, never the only way to
+   read the page (real numbers are always in text). */
+.framework-step {
+  color: var(--hot-mid);
+  opacity: 0.5;
+}
+
+.t-letter {
+  color: var(--accent-hover);
+}
+
+/* --- small chips: cut tiles, not lozenges -------------------------------- */
+
+.category-pill,
+.category-nav a,
+.case-meta span,
+.channel-pills li,
+.industry-row li,
+.testimonial-dots button {
+  border-radius: var(--radius-xs);
+}
+
+.category-pill {
+  background: var(--hot-softer);
+  color: var(--hot-deep);
+}
+
+/* A middot between Persian digits gets reordered by the bidi algorithm and reads as a
+   stray ۰. The separator is a kilim diamond instead. */
+.post-meta .dot {
+  inline-size: 6px;
+  block-size: 6px;
+  display: inline-block;
+  background: var(--hot-mid);
+  transform: rotate(45deg);
+}
+
+.post-meta .dot::before {
+  content: none;
+}
+
+.category-nav a:hover,
+.category-nav a[aria-current='page'] {
+  border-color: var(--hot);
+  color: var(--hot-deep);
+  background: var(--hot-softer);
+}
+
+.channel-pills li {
+  box-shadow: inset 0 -2px 0 var(--tint);
+}
+
+.case-meta span {
+  background: var(--hot-softer);
+  color: var(--hot-deep);
+}
+
+.testimonial-dots button.is-active {
+  background: var(--hot);
+}
+
+.faq-list details {
+  border-radius: var(--radius-sm);
+}
+
+.faq-list details[open] {
+  border-color: var(--hot-soft);
+  box-shadow: inset 4px 0 0 var(--hot);
+}
+
+/* On a lapis field the lapis button disappears, so the hot accent carries it
+   instead. Terracotta is only ever used here and on rules/numerals. */
+.field-deep .btn-primary {
+  background: var(--hot);
+  color: #fffdf7;
+}
+
+.field-deep .btn-primary:hover {
+  background: var(--hot-deep);
+  color: #fffdf7;
+}
+
+
+/* ==========================================================================
+   landing.css — the IranExpedia hub page (body.is-landing) and product pages.
+   Kashi identity: lapis fields, terracotta numerals, arch-topped media and
+   surfaces that share a grout line. Tokens and the three signature devices
+   (kilim / girih / tile-wall) come from site.css + tile.css; nothing here
+   redefines them. Logical properties only, so fa and en share one file.
    ========================================================================== */
 
 /* ---------------------------------------------------------------- hero ---- */
@@ -2103,163 +2801,272 @@ ol {
 .ix-hero {
   position: relative;
   overflow: hidden;
-  padding-block: clamp(var(--space-6), 9vw, var(--space-7)) clamp(var(--space-5), 6vw, var(--space-6));
-  border-block-end: 1px solid var(--border);
-  background: linear-gradient(180deg, var(--accent-softer) 0%, var(--bg) 78%);
-}
-
-.ix-hero-wash {
-  position: absolute;
-  inset-block-start: -30%;
-  inset-inline-end: -10%;
-  inline-size: 60vw;
-  block-size: 60vw;
-  max-inline-size: 780px;
-  max-block-size: 780px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 50%, rgba(74, 142, 200, 0.16), rgba(74, 142, 200, 0) 62%);
-  pointer-events: none;
+  padding-block: clamp(var(--space-6), 9vw, var(--space-7)) clamp(var(--space-6), 8vw, 8rem);
 }
 
 .ix-hero-inner {
   position: relative;
-  max-inline-size: 900px;
+  max-inline-size: 960px;
 }
 
 .is-landing .ix-hero h1 {
-  font-size: var(--step-5);
-  line-height: 1.25;
+  font-size: var(--step-6);
+  line-height: 1.18;
   font-weight: 800;
-  letter-spacing: -0.015em;
-  margin-block: var(--space-2) var(--space-2);
+  letter-spacing: -0.04em;
+  margin-block: var(--space-2) var(--space-3);
   text-wrap: balance;
+}
+
+.is-landing .ix-hero h1 em {
+  font-style: normal;
+  color: var(--hot-mid);
 }
 
 .ix-hero .lead {
   font-size: var(--step-1);
-  color: var(--text-muted);
-  max-inline-size: 62ch;
+  color: var(--on-deep-muted);
+  max-inline-size: 64ch;
+}
+
+.ix-hero .eyebrow {
+  color: var(--hot-mid);
+}
+
+.ix-hero .eyebrow::before {
+  background: var(--hot-mid);
 }
 
 .ix-hero .btn-row {
-  margin-block-start: var(--space-3);
+  margin-block-start: var(--space-4);
 }
 
+.ix-hero .btn-secondary {
+  background: transparent;
+  border-color: rgba(242, 234, 217, 0.36);
+  color: var(--on-deep);
+}
+
+.ix-hero .btn-secondary:hover {
+  border-color: var(--on-deep);
+  background: rgba(242, 234, 217, 0.08);
+  color: var(--on-deep);
+  box-shadow: inset 0 -2px 0 var(--hot-mid);
+}
+
+/* the three live products, as arch-topped plates in the hero */
 .ix-hero-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-3);
-  margin: var(--space-4) 0 0;
-  padding: var(--space-2) 0 0;
-  border-block-start: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin: var(--space-5) 0 0;
+  padding: 0;
   list-style: none;
+  background: rgba(242, 234, 217, 0.22);
+  border: 1px solid rgba(242, 234, 217, 0.22);
+  border-radius: var(--radius);
+  overflow: hidden;
 }
 
-.ix-hero-chips li {
-  display: inline-flex;
+.ix-chip a {
+  display: grid;
+  gap: 0.15rem;
+  min-block-size: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ix-chip {
+  display: grid;
+  gap: 0.15rem;
+  padding: var(--space-2) var(--space-3);
+  background: rgba(20, 38, 78, 0.55);
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.ix-chip:hover {
+  background: var(--hot);
+}
+
+.ix-chip:hover .ix-chip-domain,
+.ix-chip:hover .ix-chip-name {
+  color: #fffdf7;
+}
+
+.ix-chip-domain {
+  display: flex;
   align-items: center;
   gap: 0.5rem;
   font-size: var(--step--1);
-  color: var(--text-subtle);
-}
-
-.ix-hero-chips a {
-  color: var(--text-muted);
-  text-decoration: none;
-  border-block-end: 1px dashed var(--border-strong);
-}
-
-.ix-hero-chips a:hover {
-  color: var(--accent-hover);
-}
-
-.ix-hero-chips b {
   font-weight: 700;
-  color: var(--text);
+  color: var(--on-deep);
+  letter-spacing: 0.01em;
 }
 
-.ix-dot {
-  inline-size: 8px;
-  block-size: 8px;
-  border-radius: 50%;
-  background: var(--success);
-  box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.12);
+.ix-chip-name {
+  font-size: var(--step-0);
+  font-weight: 800;
+  color: var(--hot-mid);
+  letter-spacing: -0.01em;
+}
+
+.ix-tile-dot {
+  inline-size: 7px;
+  block-size: 7px;
+  background: var(--firoza);
+  rotate: 45deg;
   flex: none;
+  box-shadow: 0 0 0 3px rgba(15, 124, 140, 0.25);
+}
+
+.ix-kilim-band {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
 }
 
 /* ------------------------------------------------------------- sections ---- */
 
 .ix-section {
-  padding-block: clamp(var(--space-5), 6vw, var(--space-6));
+  padding-block: clamp(var(--space-5), 7vw, var(--space-7));
 }
 
-.ix-section-tint {
+.ix-section-sand {
   background: var(--tint);
   border-block: 1px solid var(--border);
 }
 
+.ix-section-deep {
+  border-block: 0;
+}
+
+/* watermark numeral that anchors each band */
+.ix-mark {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-block-end: var(--space-3);
+}
+
+.ix-mark::after {
+  content: '';
+  flex: 1;
+  block-size: 1px;
+  background: repeating-linear-gradient(90deg, var(--hot-soft) 0 8px, transparent 8px 16px);
+}
+
+.ix-numeral {
+  font-size: var(--step-6);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  color: var(--hot-mid);
+  opacity: 0.45;
+  font-variant-numeric: tabular-nums;
+  flex: none;
+}
+
+.ix-section-deep .ix-numeral {
+  color: rgba(205, 120, 74, 0.55);
+  opacity: 1;
+}
+
+.ix-section-deep .ix-mark::after {
+  background: repeating-linear-gradient(90deg, rgba(205, 120, 74, 0.6) 0 8px, transparent 8px 16px);
+}
+
+.ix-mark h2 {
+  margin: 0;
+  font-size: var(--step-3);
+}
+
+.ix-mark p {
+  margin: 0;
+  color: var(--text-muted);
+}
+
 /* ------------------------------------------------------------- products ---- */
 
-.ix-product-grid {
+/* one grout line shared by the three tiles — a wall, not three cards */
+.ix-product-wall {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-3);
-  margin-block-start: var(--space-4);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
 }
 
 .ix-product {
   display: flex;
   flex-direction: column;
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
-  overflow: hidden;
-  transition: box-shadow 0.22s ease, translate 0.22s ease;
+  padding: 0 0 var(--space-3);
+  transition: background-color 0.22s ease;
 }
 
 .ix-product:hover {
-  box-shadow: var(--shadow-lg);
-  translate: 0 -3px;
+  background: var(--hot-softer);
+}
+
+.ix-product:hover .ix-product-no {
+  color: var(--hot);
+  opacity: 1;
+}
+
+.ix-product-arch {
+  margin: var(--space-3) var(--space-3) 0;
+  padding: var(--space-2);
+  background: var(--tint);
+  border: 1px solid var(--border);
+  border-radius: var(--arch);
+  overflow: hidden;
+}
+
+.ix-product-arch svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
 }
 
 .ix-product-head {
   padding: var(--space-3) var(--space-3) 0;
 }
 
+.ix-product-no {
+  display: block;
+  font-size: var(--step-2);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--hot-mid);
+  opacity: 0.5;
+  font-variant-numeric: tabular-nums;
+  transition: color 0.22s ease;
+}
+
 .ix-product-category {
-  margin: 0 0 0.4rem;
+  margin: 0.2rem 0 0;
   font-size: var(--step--1);
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: var(--accent-hover);
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--accent);
 }
 
 .ix-product h3 {
-  margin: 0 0 0.5rem;
+  margin: 0.15rem 0 0.5rem;
   font-size: var(--step-3);
   font-weight: 800;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.03em;
 }
 
 .ix-product-pitch {
   margin: 0;
   color: var(--text-muted);
   font-size: var(--step-0);
-  line-height: 1.7;
-}
-
-.ix-product-visual {
-  margin-block: var(--space-3);
-  padding: var(--space-2);
-  background: linear-gradient(180deg, var(--accent-softer), var(--surface));
-  border-block: 1px solid var(--border);
-}
-
-.ix-product-visual svg {
-  display: block;
-  inline-size: 100%;
-  block-size: auto;
+  line-height: 1.75;
 }
 
 .ix-product-points {
@@ -2267,12 +3074,13 @@ ol {
   padding: var(--space-3) var(--space-3) 0;
   list-style: none;
   display: grid;
-  gap: 0.5rem;
+  gap: 0.55rem;
+  border-block-start: 1px dashed var(--border);
 }
 
 .ix-product-points li {
   position: relative;
-  padding-inline-start: 1.25rem;
+  padding-inline-start: 1.3rem;
   font-size: var(--step--1);
   color: var(--text-muted);
 }
@@ -2281,11 +3089,12 @@ ol {
   content: '';
   position: absolute;
   inset-inline-start: 0;
-  inset-block-start: 0.55em;
-  inline-size: 6px;
-  block-size: 6px;
-  border-radius: 50%;
-  background: var(--accent-mid);
+  inset-block-start: 0.5em;
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: 2px;
+  background: var(--hot);
+  rotate: 45deg;
 }
 
 .ix-product-actions {
@@ -2294,35 +3103,65 @@ ol {
   justify-content: space-between;
   gap: var(--space-2);
   margin-block-start: auto;
-  padding: var(--space-3);
+  padding: var(--space-3) var(--space-3) 0;
+}
+
+.ix-product-link {
+  font-size: var(--step--1);
+  font-weight: 700;
+  color: var(--accent);
+  border-block-end: 1px solid var(--hot-soft);
+}
+
+.ix-product-link:hover {
+  color: var(--hot);
+  border-block-end-color: var(--hot);
 }
 
 /* ---------------------------------------------------------------- ai  ------- */
 
-.ix-agent-grid {
+.ix-split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: clamp(var(--space-4), 5vw, var(--space-6));
+  align-items: start;
+}
+
+.ix-agent-wall {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-2);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
 }
 
 .ix-agent {
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  padding: var(--space-3);
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: var(--space-2) var(--space-3) var(--space-3);
-  box-shadow: var(--shadow-sm);
+  transition: background-color 0.2s ease;
+}
+
+.ix-agent:hover {
+  background: var(--hot-softer);
 }
 
 .ix-agent h3 {
-  margin: var(--space-1) 0 0.35rem;
+  margin: var(--space-1) 0 0;
   font-size: var(--step-1);
-  font-weight: 700;
+  font-weight: 800;
+  letter-spacing: -0.02em;
 }
 
 .ix-agent p {
   margin: 0;
   font-size: var(--step--1);
   line-height: 1.7;
+  color: var(--text-muted);
 }
 
 .ix-agent-cta {
@@ -2332,17 +3171,20 @@ ol {
   justify-content: space-between;
   gap: var(--space-2);
   padding: var(--space-2) var(--space-3);
-  border: 1px dashed var(--border-strong);
-  border-radius: var(--radius);
-  background: var(--accent-softer);
-  color: var(--text);
-  font-weight: 600;
+  background: var(--accent);
+  color: var(--on-deep);
+  font-weight: 700;
   text-decoration: none;
+  transition: background-color 0.2s ease;
 }
 
 .ix-agent-cta:hover {
-  border-style: solid;
-  color: var(--accent-hover);
+  background: var(--accent-hover);
+  color: var(--on-deep);
+}
+
+.ix-agent-cta span {
+  color: var(--hot-mid);
 }
 
 /* --------------------------------------------------------------- steps ---- */
@@ -2350,40 +3192,48 @@ ol {
 .ix-steps {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--space-2);
-  margin: var(--space-4) 0 0;
+  gap: 1px;
+  margin: 0;
   padding: 0;
   list-style: none;
+  background: rgba(242, 234, 217, 0.2);
+  border: 1px solid rgba(242, 234, 217, 0.2);
+  border-radius: var(--radius);
+  overflow: hidden;
   counter-reset: ixstep;
 }
 
-.ix-steps li {
-  position: relative;
+.ix-step {
   display: grid;
-  gap: 0.35rem;
+  gap: 0.4rem;
   padding: var(--space-3);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
+  background: rgba(20, 38, 78, 0.5);
+  transition: background-color 0.2s ease;
+}
+
+.ix-step:hover {
+  background: rgba(31, 60, 120, 0.75);
 }
 
 .ix-step-num {
-  font-size: var(--step--1);
+  font-size: var(--step-4);
   font-weight: 800;
-  letter-spacing: 0.08em;
-  color: var(--accent);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--hot-mid);
   font-variant-numeric: tabular-nums;
 }
 
-.ix-steps strong {
+.ix-step strong {
   font-size: var(--step-1);
-  font-weight: 700;
+  font-weight: 800;
+  color: var(--on-deep);
 }
 
-.ix-steps span:last-child {
-  color: var(--text-muted);
+.ix-step span {
+  color: var(--on-deep-muted);
   font-size: var(--step--1);
-  line-height: 1.7;
+  line-height: 1.75;
 }
 
 /* ------------------------------------------------------------- company ---- */
@@ -2391,63 +3241,106 @@ ol {
 .ix-company {
   display: grid;
   grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-  gap: var(--space-4);
+  gap: clamp(var(--space-4), 4vw, var(--space-5));
   align-items: start;
 }
 
 .ix-facts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-2);
-  margin: var(--space-3) 0 0;
+  gap: 1px;
+  margin: var(--space-4) 0 0;
+  background: var(--border);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
 }
 
 .ix-facts div {
-  padding: var(--space-2);
+  padding: var(--space-2) var(--space-3);
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
 }
 
 .ix-facts dt {
   font-size: var(--step--1);
   color: var(--text-subtle);
+  letter-spacing: 0.04em;
   margin-block-end: 0.2rem;
 }
 
 .ix-facts dd {
   margin: 0;
-  font-weight: 600;
+  font-weight: 700;
   font-size: var(--step-0);
 }
 
 .ix-industries {
   display: grid;
-  gap: 0.5rem;
+  gap: 0;
   margin: 0;
-  padding: var(--space-3);
+  padding: 0;
   list-style: none;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius);
+  overflow: hidden;
 }
 
 .ix-industries-title {
+  padding: var(--space-2) var(--space-3);
   font-size: var(--step--1);
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  color: var(--text-subtle);
-  margin-block-end: 0.25rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--hot-deep);
+  background: var(--hot-softer);
+  border-block-end: 1px solid var(--border);
+}
+
+.ix-industries li:not(.ix-industries-title) {
+  position: relative;
+  padding: 0.6rem var(--space-3) 0.6rem calc(var(--space-3) + 1.1rem);
+  font-size: var(--step--1);
+  color: var(--text-muted);
+  border-block-end: 1px solid var(--border);
+}
+
+[dir='rtl'] .ix-industries li:not(.ix-industries-title) {
+  padding: 0.6rem calc(var(--space-3) + 1.1rem) 0.6rem var(--space-3);
+}
+
+.ix-industries li:not(.ix-industries-title):last-child {
+  border-block-end: 0;
 }
 
 .ix-industries li:not(.ix-industries-title)::before {
-  content: '·';
-  margin-inline-end: 0.5rem;
-  color: var(--accent);
-  font-weight: 800;
+  content: '';
+  position: absolute;
+  inset-block-start: 1.05em;
+  inset-inline-start: var(--space-3);
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: 2px;
+  background: var(--accent-soft);
+  rotate: 45deg;
 }
 
 /* -------------------------------------------------------- product pages ---- */
+
+.ix-arch-frame {
+  padding: var(--space-3) var(--space-3) 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--arch);
+  box-shadow: var(--shadow);
+}
+
+.ix-arch-frame svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border-end-start-radius: var(--radius-xs);
+  border-end-end-radius: var(--radius-xs);
+}
 
 .price-grid .price-card ul {
   margin-block-end: var(--space-2);
@@ -2456,37 +3349,56 @@ ol {
 /* ---------------------------------------------------------- responsive ---- */
 
 @media (max-width: 1040px) {
-  .ix-product-grid,
+  .ix-product-wall,
   .ix-steps {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .ix-company {
+  .ix-company,
+  .ix-split {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 760px) {
-  .ix-product-grid,
-  .ix-agent-grid,
+  .ix-product-wall,
+  .ix-agent-wall,
   .ix-steps,
-  .ix-facts {
+  .ix-facts,
+  .ix-hero-chips {
     grid-template-columns: 1fr;
   }
 
   .is-landing .ix-hero h1 {
+    font-size: var(--step-5);
+  }
+
+  .ix-numeral {
     font-size: var(--step-4);
   }
 
-  .ix-hero-chips {
-    gap: var(--space-2);
+  .ix-mark {
+    align-items: center;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .ix-product,
-  .ix-product:hover {
+  .ix-agent,
+  .ix-chip,
+  .ix-step {
     transition: none;
-    translate: none;
   }
+}
+
+.ix-note {
+  margin-block-start: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-inline-start-width: 4px;
+  border-inline-start-color: var(--hot);
+  border-radius: var(--radius-sm);
+  font-size: var(--step--1);
+  color: var(--text-muted);
 }

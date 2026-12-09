@@ -3,6 +3,12 @@
    iranexpedia.ir — design tokens + components
    Light theme only. Logical properties throughout so the same stylesheet
    serves the Persian (RTL) and English (LTR) builds.
+
+   Palette: the Kashi set — lapis (lajevard) as the structural colour,
+   terracotta as the single hot accent, faqofi turquoise for status, all laid
+   on hand-made paper. Derived from the brand mark so the site and the logo
+   agree. Signature devices (kilim band, girih lattice, pointed arch) live in
+   tile.css.
    ========================================================================== */
 
 /* --- Fonts ---------------------------------------------------------------- */
@@ -18,30 +24,47 @@
 /* --- Design tokens ------------------------------------------------------- */
 
 :root {
-  /* Surfaces — light blue paper */
-  --bg: #f3f7fc;
-  --surface: #ffffff;
-  --tint: #eaf2f9;
-  --tint-warm: #eef5fb;
-  --border: #d4e3f0;
-  --border-strong: #bfd4e6;
+  /* Surfaces — hand-made paper, warm rather than blue-white */
+  --bg: #f4eee2;
+  --surface: #fffcf4;
+  --tint: #ece2d0;
+  --tint-warm: #e6ddca;
+  --border: #ded0b6;
+  --border-strong: #c8b593;
 
-  /* Text */
-  --text: #1a2433;
-  --text-muted: #4a5d73;
-  --text-subtle: #6a7e94;
-  --text-on-accent: #ffffff;
+  /* Text — warm ink */
+  --text: #241c12;
+  --text-muted: #6b5c46;
+  --text-subtle: #8b7a61;
+  --text-on-accent: #fffcf4;
 
-  /* One accent: light professional blue */
-  --accent: #4a8ec8;
-  --accent-hover: #3478b3;
-  --accent-mid: #6aa3d4;
-  --accent-soft: #cfe3f4;
-  --accent-softer: #e7f2fb;
-  --accent-ring: rgba(74, 142, 200, 0.18);
+  /* Lapis (lajevard): the structural colour of the whole identity */
+  --accent: #1f3c78;
+  --accent-hover: #16294f;
+  --accent-mid: #40639f;
+  --accent-soft: #c3cfe4;
+  --accent-softer: #e7ebf3;
+  --accent-ring: rgba(31, 60, 120, 0.2);
+
+  /* Terracotta (sadaf): the one hot accent — numerals, kilim, rules */
+  --hot: #b4491f;
+  --hot-deep: #8c3614;
+  --hot-mid: #cd784a;
+  --hot-soft: #e6c8b3;
+  --hot-softer: #f3e4d8;
+
+  /* Faqofi turquoise: status and positive marks only */
+  --firoza: #0f7c8c;
+  --firoza-soft: #cbe4e7;
+
+  /* Deep band: the lapis field the lattice is drawn on */
+  --deep: #14264e;
+  --deep-2: #1b3160;
+  --on-deep: #f2ead9;
+  --on-deep-muted: rgba(242, 234, 217, 0.72);
 
   /* Feedback */
-  --success: #15803d;
+  --success: #0f7c8c;
   --warn: #b45309;
 
   /* Spacing — 8px grid */
@@ -53,27 +76,32 @@
   --space-6: 4rem;
   --space-7: 6rem;
 
-  /* Type scale */
+  /* Type scale — display goes much further than the body */
   --step--1: clamp(0.8rem, 0.78rem + 0.1vw, 0.86rem);
   --step-0: clamp(0.94rem, 0.91rem + 0.12vw, 1rem);
   --step-1: clamp(1.06rem, 1.02rem + 0.22vw, 1.18rem);
-  --step-2: clamp(1.22rem, 1.12rem + 0.4vw, 1.42rem);
-  --step-3: clamp(1.42rem, 1.22rem + 0.75vw, 1.9rem);
-  --step-4: clamp(1.7rem, 1.4rem + 1.3vw, 2.45rem);
-  --step-5: clamp(2.05rem, 1.55rem + 2vw, 3.1rem);
+  --step-2: clamp(1.24rem, 1.13rem + 0.44vw, 1.48rem);
+  --step-3: clamp(1.5rem, 1.24rem + 0.9vw, 2.05rem);
+  --step-4: clamp(1.85rem, 1.42rem + 1.6vw, 2.8rem);
+  --step-5: clamp(2.3rem, 1.6rem + 2.6vw, 3.7rem);
+  --step-6: clamp(3rem, 1.9rem + 4.4vw, 5.4rem);
 
-  /* Radii + shadows */
-  --radius-sm: 8px;
-  --radius: 12px;
-  --radius-lg: 14px;
+  /* Radii + shadows — crisp courses of tile, not soft plastic */
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius: 8px;
+  --radius-lg: 10px;
   --radius-pill: 999px;
-  --shadow-sm: 0 1px 2px rgba(27, 26, 23, 0.04), 0 1px 3px rgba(27, 26, 23, 0.05);
-  --shadow: 0 2px 4px rgba(27, 26, 23, 0.04), 0 10px 28px rgba(27, 26, 23, 0.06);
-  --shadow-lg: 0 4px 8px rgba(27, 26, 23, 0.04), 0 22px 48px rgba(27, 26, 23, 0.1);
+  --shadow-sm: 0 1px 0 rgba(36, 28, 18, 0.06);
+  --shadow: 0 1px 0 rgba(36, 28, 18, 0.05), 0 14px 26px -20px rgba(36, 28, 18, 0.45);
+  --shadow-lg: 0 2px 0 rgba(36, 28, 18, 0.05), 0 26px 44px -28px rgba(20, 38, 78, 0.5);
+
+  /* Arch: the pointed-topped frame, mirrored automatically by logical corners */
+  --arch: 48% 48% var(--radius-sm) var(--radius-sm) / 26% 26% var(--radius-sm) var(--radius-sm);
 
   --font: 'Vazirmatn', 'Tahoma', 'Segoe UI', system-ui, sans-serif;
-  --header-h: 64px;
-  --container: 1080px;
+  --header-h: 68px;
+  --container: 1140px;
 }
 
 /* --- Reset -------------------------------------------------------------- */
@@ -1658,57 +1686,49 @@ ol {
   display: none;
 }
 
-/* --- Scroll reveal ----------------------------------------------------- */
+/* --- Scroll reveal -----------------------------------------------------
 
-.js .scroll-in,
-.js .reveal,
-.js .story-hero .story-kicker,
-.js .story-hero h1,
-.js .story-hero-support,
-.js .story-hero .story-price,
-.js .story-hero-actions,
-.js .story-scroll,
-.js .story-chapter .story-emotion,
-.js .story-head,
-.js .story-after,
-.js .story-bridge,
-.js .is-overwhelm > .story-shell > h2,
-.js .is-reveal .story-kicker,
-.js .is-reveal h2,
-.js .is-reveal .story-price,
-.js .is-reveal .story-lead,
-.js .is-reveal .story-hero-actions,
-.js .is-reveal .story-collapse-label,
-.js .hero .eyebrow,
-.js .hero h1,
-.js .hero .lead,
-.js .hero .btn-row,
-.js .hero .check-list,
-.js .hero-visual,
-.js .channel-pills,
-.js .parallel-card,
-.js .hero-page h1,
-.js .hero-page .lead,
-.js .section-head,
-.js .card,
-.js .process-list > li,
-.js .faq-list details,
-.js .form-card,
-.js .cta-band,
-.js .cta-inline,
-.js .testimonial-stage,
-.js .testimonial-dots,
-.js .product-frame,
-.js .contact-option,
-.js .trust-item,
-.js .industry-row,
-.js .post-card,
-.js .category-nav,
-.js .prose > p,
-.js .prose > h2,
-.js .prose > ul,
-.js .prose > ol,
-.js .prose > blockquote {
+   Gated on .scroll-in-on, which site.js adds once the observer is wired up —
+   never on .js. A script error must not be able to blank every section, and
+   an earlier version of this file shipped exactly that bug.
+   ========================================================================== */
+
+.scroll-in-on .scroll-in,
+.scroll-in-on .reveal,
+.scroll-in-on .ix-mark,
+.scroll-in-on .ix-hero-chips,
+.scroll-in-on .ix-facts,
+.scroll-in-on .ix-industries,
+.scroll-in-on .ix-arch-frame,
+.scroll-in-on .hero .eyebrow,
+.scroll-in-on .hero h1,
+.scroll-in-on .hero .lead,
+.scroll-in-on .hero .btn-row,
+.scroll-in-on .hero .check-list,
+.scroll-in-on .hero-visual,
+.scroll-in-on .channel-pills,
+.scroll-in-on .hero-page h1,
+.scroll-in-on .hero-page .lead,
+.scroll-in-on .section-head,
+.scroll-in-on .card,
+.scroll-in-on .process-list > li,
+.scroll-in-on .faq-list details,
+.scroll-in-on .form-card,
+.scroll-in-on .cta-band,
+.scroll-in-on .cta-inline,
+.scroll-in-on .testimonial-stage,
+.scroll-in-on .testimonial-dots,
+.scroll-in-on .product-frame,
+.scroll-in-on .contact-option,
+.scroll-in-on .trust-item,
+.scroll-in-on .industry-row,
+.scroll-in-on .post-card,
+.scroll-in-on .category-nav,
+.scroll-in-on .prose > p,
+.scroll-in-on .prose > h2,
+.scroll-in-on .prose > ul,
+.scroll-in-on .prose > ol,
+.scroll-in-on .prose > blockquote {
   opacity: 0;
   transform: translate3d(0, 1.35rem, 0);
   transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
@@ -1716,12 +1736,18 @@ ol {
   transition-delay: var(--scroll-delay, 0ms);
 }
 
-.js .is-in,
-.js .reveal.is-visible,
-.no-js .reveal,
-.no-js .scroll-in {
+.scroll-in-on .is-in,
+.scroll-in-on .reveal.is-visible {
   opacity: 1 !important;
   transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-in-on .scroll-in,
+  .scroll-in-on .reveal {
+    opacity: 1;
+    transform: none;
+  }
 }
 
 /* --- Responsive -------------------------------------------------------- */
@@ -1898,13 +1924,13 @@ ol {
   margin-block: var(--space-2);
   padding: var(--space-2);
   border-radius: var(--radius-sm);
-  background: #1a2433;
-  color: #fff;
+  background: var(--deep);
+  color: var(--on-deep);
 }
 
 .contract-toolbar p {
   margin: 0;
-  color: #d4e3f0;
+  color: var(--on-deep-muted);
   font-size: var(--step--1);
 }
 

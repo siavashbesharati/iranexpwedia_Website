@@ -79,8 +79,10 @@ async function clean() {
 
 async function buildAssets() {
   const siteCss = await fs.readFile(path.join(root, 'src/assets/css/site.css'), 'utf8');
+  const tileCss = await fs.readFile(path.join(root, 'src/assets/css/tile.css'), 'utf8');
   const landingCss = await fs.readFile(path.join(root, 'src/assets/css/landing.css'), 'utf8');
-  const css = `${siteCss}\n\n${landingCss}`;
+  // order matters: site.css defines, tile.css restyles, landing.css extends
+  const css = `${siteCss}\n\n${tileCss}\n\n${landingCss}`;
   const js = await fs.readFile(path.join(root, 'src/assets/js/site.js'), 'utf8');
 
   const cssName = `site.${hash(css)}.css`;

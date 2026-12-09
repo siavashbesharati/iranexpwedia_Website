@@ -4,7 +4,7 @@ import { routes, localePath } from '../lib/routes.mjs';
 import { site, primaryCta } from '../data/site.mjs';
 import { products } from '../data/products.mjs';
 import { layout, breadcrumbSchema, faqSchema } from '../templates/layout.mjs';
-import { s, breadcrumbs, ctaBand, faqBlock, checkList } from '../templates/components.mjs';
+import { s, breadcrumbs, ctaBand, faqBlock, checkList, kilim } from '../templates/components.mjs';
 import { iconTile } from '../templates/icons.mjs';
 import { classroomVisual, storefrontVisual } from '../templates/product-visuals.mjs';
 
@@ -51,11 +51,12 @@ export function productPage(locale, product, assets) {
       ${checkList(tList(product.hero.bullets, locale))}
     </div>
     <div class="hero-visual">
-      <div class="product-frame">${visual(locale)}</div>
+      <div class="ix-arch-frame">${visual(locale)}</div>
       <p class="product-caption">${esc(t(captions[product.key], locale))}</p>
     </div>
   </div>
-</section>`;
+</section>
+${kilim({ tight: true })}`;
 
   const features = `<section class="section" id="features">
   <div class="container">
@@ -63,7 +64,7 @@ export function productPage(locale, product, assets) {
       <h2>${esc(t({ fa: 'چه کاری برایتان می‌کند', en: 'What it does for you' }, locale))}</h2>
       <p>${esc(t(product.pitch, locale))}</p>
     </div>
-    <div class="grid grid-3">
+    <div class="grid grid-3 tile-wall">
       ${product.features
         .map(
           (f) => `<article class="card reveal">
@@ -127,7 +128,7 @@ export function productPage(locale, product, assets) {
       <h2>${esc(t({ fa: 'محصولات دیگر ایران اکسپدیا', en: 'Other IranExpedia products' }, locale))}</h2>
       <p>${esc(t({ fa: 'هر سه محصول را همین تیم می‌سازد و نگه می‌دارد.', en: 'All three are built and run by the same team.' }, locale))}</p>
     </div>
-    <div class="grid grid-2">
+    <div class="grid grid-2 tile-wall">
       ${siblings
         .map(
           (p) => `<a class="card card-link reveal" href="${esc(localePath(`/${p.route}`, locale))}">
