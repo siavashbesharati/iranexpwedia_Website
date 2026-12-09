@@ -4,6 +4,7 @@ import { esc, tidy, jsonLd } from '../lib/html.mjs';
 import { localeMeta } from '../lib/i18n.mjs';
 import { absolute, localePath } from '../lib/routes.mjs';
 import { site, ogImage, packageOffer } from '../data/site.mjs';
+import { products } from '../data/products.mjs';
 import { header, footer, actionBar } from './components.mjs';
 
 /**
@@ -133,7 +134,7 @@ export function organizationSchema(locale) {
         availableLanguage: ['Persian'],
       },
     ],
-    sameAs: [site.contact.whatsapp, site.product.url],
+    sameAs: [site.contact.whatsapp, ...products.map((product) => product.url)],
     areaServed: 'IR',
     knowsLanguage: ['fa', 'en'],
     makesOffer: {
@@ -184,6 +185,20 @@ export function faqSchema(items, locale, pick) {
       '@type': 'Question',
       name: pick(item.q, locale),
       acceptedAnswer: { '@type': 'Answer', text: pick(item.a, locale) },
+    })),
+  };
+}
+
+/** The product portfolio as structured data (homepage). */
+export function itemListSchema(items) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'IranExpedia products',
+    itemListElement: items.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      item: { '@type': 'SoftwareApplication', name: item.name, url: item.url, description: item.description },
     })),
   };
 }

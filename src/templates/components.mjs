@@ -5,6 +5,7 @@ import { t, tList, localizeDigits } from '../lib/i18n.mjs';
 import { routes, localePath } from '../lib/routes.mjs';
 import { site, nav, primaryCta, secondaryCta } from '../data/site.mjs';
 import { services } from '../data/services.mjs';
+import { products } from '../data/products.mjs';
 import { categories } from '../data/blog.mjs';
 import { testimonials } from '../data/testimonials.mjs';
 import { icon, iconTile } from './icons.mjs';
@@ -193,8 +194,12 @@ export function footer(locale) {
       <div>
         <h4>${esc(str.product)}</h4>
         <ul>
-          <li><a href="${esc(localePath(routes.bidar, locale))}">${esc(t(site.product.name, locale))}</a></li>
-          <li><a href="${esc(site.product.url)}" rel="noopener" target="_blank">bidar-app.ir</a></li>
+          ${products
+            .map(
+              (product) =>
+                `<li><a href="${esc(localePath(`/${product.route}`, locale))}">${esc(t(product.name, locale))}</a></li>`
+            )
+            .join('')}
           <li><a href="${esc(localePath(routes.caseStudies, locale))}">${esc(t({ fa: 'نمونه‌کارها', en: 'Case studies' }, locale))}</a></li>
           <li><a href="${esc(localePath(routes.about, locale))}">${esc(t({ fa: 'درباره ما', en: 'About' }, locale))}</a></li>
           <li><a href="${esc(localePath(routes.contact, locale))}">${esc(t({ fa: 'تماس', en: 'Contact' }, locale))}</a></li>

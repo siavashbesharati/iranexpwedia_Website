@@ -117,9 +117,9 @@ export const ogImage = `${site.domain}/assets/og-image.jpg?v=20260919`;
 
 export const nav = [
   { key: 'home', label: { fa: 'خانه', en: 'Home' }, path: { fa: '/', en: '/en/' } },
-  { key: 'how', label: { fa: 'روش کار', en: 'How it works' }, path: { fa: '/#how', en: '/en/#how' } },
-  { key: 'what', label: { fa: 'چه می‌کنیم', en: 'What we do' }, path: { fa: '/#what', en: '/en/#what' } },
-  { key: 'pricing', label: { fa: 'قیمت', en: 'Pricing' }, path: { fa: '/#pricing', en: '/en/#pricing' } },
+  { key: 'products', label: { fa: 'محصولات', en: 'Products' }, path: { fa: '/#products', en: '/en/#products' } },
+  { key: 'ai', label: { fa: 'هوش مصنوعی', en: 'AI agents' }, path: { fa: '/#ai', en: '/en/#ai' } },
+  { key: 'services', label: { fa: 'خدمات', en: 'Services' }, path: { fa: '/services', en: '/en/services' } },
   { key: 'blog', label: { fa: 'بلاگ', en: 'Blog' }, path: { fa: '/blog', en: '/en/blog' } },
   { key: 'contact', label: { fa: 'تماس', en: 'Contact' }, path: { fa: '/contact', en: '/en/contact' } },
 ];

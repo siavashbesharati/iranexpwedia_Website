@@ -9,6 +9,8 @@ export const routes = {
   services: '/services',
   service: (slug) => `/services/${slug}`,
   bidar: '/bidar',
+  iranroom: '/iranroom',
+  exsora: '/exsora',
   caseStudies: '/case-studies',
   caseStudy: (slug) => `/case-studies/${slug}`,
   blog: '/blog',

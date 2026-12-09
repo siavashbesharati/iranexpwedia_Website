@@ -20,6 +20,8 @@ import { caseStudies } from './src/data/case-studies.mjs';
 import { categories, posts } from './src/data/blog.mjs';
 import { routes, localePath, outputFile } from './src/lib/routes.mjs';
 import { homePage } from './src/pages/home.mjs';
+import { productPage } from './src/pages/product.mjs';
+import { products } from './src/data/products.mjs';
 import { servicesHubPage, servicePage } from './src/pages/services.mjs';
 import { bidarPage } from './src/pages/bidar.mjs';
 import { caseStudiesPageTemplate, caseStudyPage } from './src/pages/case-studies.mjs';
@@ -77,8 +79,8 @@ async function clean() {
 
 async function buildAssets() {
   const siteCss = await fs.readFile(path.join(root, 'src/assets/css/site.css'), 'utf8');
-  const storyCss = await fs.readFile(path.join(root, 'src/assets/css/story.css'), 'utf8');
-  const css = `${siteCss}\n\n${storyCss}`;
+  const landingCss = await fs.readFile(path.join(root, 'src/assets/css/landing.css'), 'utf8');
+  const css = `${siteCss}\n\n${landingCss}`;
   const js = await fs.readFile(path.join(root, 'src/assets/js/site.js'), 'utf8');
 
   const cssName = `site.${hash(css)}.css`;
@@ -138,6 +140,9 @@ function collectPages(assets, allPosts) {
     add(locale, routes.thankYou, thankYouPage(locale, assets), { indexable: false });
     add(locale, routes.notFound, notFoundPage(locale, assets), { indexable: false });
 
+    for (const product of products.filter((p) => !p.ownPage)) {
+      add(locale, `/${product.route}`, productPage(locale, product, assets), { priority: 0.9, changefreq: 'monthly' });
+    }
     for (const svc of services) {
       add(locale, routes.service(svc.slug), servicePage(locale, svc, assets), { priority: 0.85 });
     }
