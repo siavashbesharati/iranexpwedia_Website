@@ -4,8 +4,8 @@
   "description": "توسعه کسب‌وکار و رشد دیجیتال: سایت، سئو، محتوا، اعتبار و اتوماسیون فروش با بیدار.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f4eee2",
-  "theme_color": "#14264e",
+  "background_color": "#ffffff",
+  "theme_color": "#fbfbfd",
   "lang": "fa",
   "dir": "rtl",
   "icons": [

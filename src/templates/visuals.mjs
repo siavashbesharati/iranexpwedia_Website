@@ -15,12 +15,12 @@ function frame(locale, height, body, { title }) {
   const dotX = rtl ? [W - 22, W - 40, W - 58] : [22, 40, 58];
   return `<svg viewBox="0 0 ${W} ${height}" role="img" aria-label="${esc(title)}" xmlns="http://www.w3.org/2000/svg">
   <rect width="${W}" height="${height}" rx="14" fill="#ffffff"/>
-  <rect x="0.5" y="0.5" width="${W - 1}" height="${height - 1}" rx="13.5" fill="none" stroke="#e6e4dd"/>
-  <rect x="1" y="1" width="${W - 2}" height="38" rx="13" fill="#e7f2fb"/>
-  <circle cx="${dotX[0]}" cy="20" r="4" fill="#d6d3ca"/>
-  <circle cx="${dotX[1]}" cy="20" r="4" fill="#d6d3ca"/>
-  <circle cx="${dotX[2]}" cy="20" r="4" fill="#d6d3ca"/>
-  <text x="${W / 2}" y="24" text-anchor="middle" font-family="Vazirmatn, system-ui, sans-serif" font-size="12" fill="#566072">${esc(title)}</text>
+  <rect x="0.5" y="0.5" width="${W - 1}" height="${height - 1}" rx="13.5" fill="none" stroke="#e9edf2"/>
+  <rect x="1" y="1" width="${W - 2}" height="38" rx="13" fill="#f2f5f9"/>
+  <circle cx="${dotX[0]}" cy="20" r="4" fill="#dde2e9"/>
+  <circle cx="${dotX[1]}" cy="20" r="4" fill="#dde2e9"/>
+  <circle cx="${dotX[2]}" cy="20" r="4" fill="#dde2e9"/>
+  <text x="${W / 2}" y="24" text-anchor="middle" font-family="Vazirmatn, system-ui, sans-serif" font-size="12" fill="#4f5866">${esc(title)}</text>
   ${body}
 </svg>`;
 }
@@ -71,39 +71,39 @@ export function unifiedInboxVisual(locale) {
     .map((item, i) => {
       const y = 76 + i * 58;
       const active = i === 0;
-      return `<rect x="${X(16, 190)}" y="${y}" width="190" height="48" rx="10" fill="${active ? '#e7f2fb' : '#fffcf7'}" stroke="${active ? '#cfe3f4' : '#e2dcd2'}"/>
+      return `<rect x="${X(16, 190)}" y="${y}" width="190" height="48" rx="10" fill="${active ? '#f2f5f9' : '#ffffff'}" stroke="${active ? '#dde5f0' : '#e3e8ef'}"/>
   <circle cx="${TX(rtl ? 34 : 34)}" cy="${y + 24}" r="5" fill="${item.color}"/>
-  <text x="${TX(rtl ? 48 : 48)}" y="${y + 20}" text-anchor="${anchor}" font-family="${font}" font-size="12.5" fill="#1f2937">${esc(item.name)}</text>
-  <text x="${TX(rtl ? 48 : 48)}" y="${y + 37}" text-anchor="${anchor}" font-family="${font}" font-size="10.5" fill="#6b7484">${esc(item.channel)} · ${esc(item.tag)}</text>`;
+  <text x="${TX(rtl ? 48 : 48)}" y="${y + 20}" text-anchor="${anchor}" font-family="${font}" font-size="12.5" fill="#16202e">${esc(item.name)}</text>
+  <text x="${TX(rtl ? 48 : 48)}" y="${y + 37}" text-anchor="${anchor}" font-family="${font}" font-size="10.5" fill="#626b7a">${esc(item.channel)} · ${esc(item.tag)}</text>`;
     })
     .join('\n  ');
 
   const body = `<rect x="${X(0, 216)}" y="39" width="216" height="${H - 40}" fill="#ffffff"/>
-  <line x1="${X(216)}" y1="39" x2="${X(216)}" y2="${H}" stroke="#e6e4dd"/>
-  <text x="${TX(rtl ? 24 : 24)}" y="62" text-anchor="${anchor}" font-family="${font}" font-size="11" fill="#6b7484">${esc(copy.channels)}</text>
+  <line x1="${X(216)}" y1="39" x2="${X(216)}" y2="${H}" stroke="#e9edf2"/>
+  <text x="${TX(rtl ? 24 : 24)}" y="62" text-anchor="${anchor}" font-family="${font}" font-size="11" fill="#626b7a">${esc(copy.channels)}</text>
   ${listRows}
 
-  <text x="${TX(rtl ? 244 : 244)}" y="68" text-anchor="${anchor}" font-family="${font}" font-size="14" font-weight="700" fill="#1f2937">${esc(copy.threadName)}</text>
-  <text x="${TX(rtl ? 244 : 244)}" y="86" text-anchor="${anchor}" font-family="${font}" font-size="10.5" fill="#6b7484">${esc(copy.threadMeta)}</text>
-  <line x1="${X(244)}" y1="100" x2="${X(244 + 372)}" y2="100" stroke="#f0eee8"/>
+  <text x="${TX(rtl ? 244 : 244)}" y="68" text-anchor="${anchor}" font-family="${font}" font-size="14" font-weight="700" fill="#16202e">${esc(copy.threadName)}</text>
+  <text x="${TX(rtl ? 244 : 244)}" y="86" text-anchor="${anchor}" font-family="${font}" font-size="10.5" fill="#626b7a">${esc(copy.threadMeta)}</text>
+  <line x1="${X(244)}" y1="100" x2="${X(244 + 372)}" y2="100" stroke="#f3f5f8"/>
 
-  <rect x="${X(244, 250)}" y="116" width="250" height="52" rx="12" fill="#f4f4f0" stroke="#e6e4dd"/>
-  <text x="${TX(rtl ? 258 : 258)}" y="139" text-anchor="${anchor}" font-family="${font}" font-size="11.5" fill="#1f2937">${esc(copy.bubbleIn)}</text>
-  <text x="${TX(rtl ? 258 : 258)}" y="156" text-anchor="${anchor}" font-family="${font}" font-size="9.5" fill="#6b7484">23:41</text>
+  <rect x="${X(244, 250)}" y="116" width="250" height="52" rx="12" fill="#f5f7fa" stroke="#e9edf2"/>
+  <text x="${TX(rtl ? 258 : 258)}" y="139" text-anchor="${anchor}" font-family="${font}" font-size="11.5" fill="#16202e">${esc(copy.bubbleIn)}</text>
+  <text x="${TX(rtl ? 258 : 258)}" y="156" text-anchor="${anchor}" font-family="${font}" font-size="9.5" fill="#626b7a">23:41</text>
 
-  <rect x="${X(320, 296)}" y="182" width="296" height="64" rx="12" fill="#4a8ec8"/>
+  <rect x="${X(320, 296)}" y="182" width="296" height="64" rx="12" fill="#40639f"/>
   <text x="${TX(rtl ? 336 : 336)}" y="206" text-anchor="${anchor}" font-family="${font}" font-size="11.5" fill="#ffffff">${esc(copy.bubbleOut)}</text>
-  <text x="${TX(rtl ? 336 : 336)}" y="232" text-anchor="${anchor}" font-family="${font}" font-size="9.5" fill="#cfe3f4">23:41 · AI</text>
+  <text x="${TX(rtl ? 336 : 336)}" y="232" text-anchor="${anchor}" font-family="${font}" font-size="9.5" fill="#dde5f0">23:41 · AI</text>
 
-  <rect x="${X(244, 372)}" y="272" width="372" height="56" rx="12" fill="#fbf7f0" stroke="#efe7d6"/>
-  <circle cx="${TX(rtl ? 268 : 268)}" cy="300" r="9" fill="#ffffff" stroke="#d6d3ca"/>
-  <path d="M${rtl ? W - 272 : 264} 300 l3 3 5-6" stroke="#4a8ec8" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-  <text x="${TX(rtl ? 286 : 286)}" y="296" text-anchor="${anchor}" font-family="${font}" font-size="11.5" fill="#1f2937">${esc(copy.taskLabel)}</text>
-  <text x="${TX(rtl ? 286 : 286)}" y="313" text-anchor="${anchor}" font-family="${font}" font-size="10" fill="#6b7484">${esc(copy.taskTime)}</text>
+  <rect x="${X(244, 372)}" y="272" width="372" height="56" rx="12" fill="#fafbfd" stroke="#eaeef4"/>
+  <circle cx="${TX(rtl ? 268 : 268)}" cy="300" r="9" fill="#ffffff" stroke="#dde2e9"/>
+  <path d="M${rtl ? W - 272 : 264} 300 l3 3 5-6" stroke="#40639f" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="${TX(rtl ? 286 : 286)}" y="296" text-anchor="${anchor}" font-family="${font}" font-size="11.5" fill="#16202e">${esc(copy.taskLabel)}</text>
+  <text x="${TX(rtl ? 286 : 286)}" y="313" text-anchor="${anchor}" font-family="${font}" font-size="10" fill="#626b7a">${esc(copy.taskTime)}</text>
 
-  <rect x="${X(244, 372)}" y="344" width="372" height="40" rx="20" fill="#fffcf7" stroke="#e2dcd2"/>
-  <text x="${TX(rtl ? 266 : 266)}" y="369" text-anchor="${anchor}" font-family="${font}" font-size="11" fill="#6b7484">${locale === 'fa' ? 'پاسخ پیشنهادی هوش مصنوعی…' : 'Suggested AI reply…'}</text>
-  <circle cx="${TX(rtl ? 592 : 592)}" cy="364" r="14" fill="#4a8ec8"/>
+  <rect x="${X(244, 372)}" y="344" width="372" height="40" rx="20" fill="#ffffff" stroke="#e3e8ef"/>
+  <text x="${TX(rtl ? 266 : 266)}" y="369" text-anchor="${anchor}" font-family="${font}" font-size="11" fill="#626b7a">${locale === 'fa' ? 'پاسخ پیشنهادی هوش مصنوعی…' : 'Suggested AI reply…'}</text>
+  <circle cx="${TX(rtl ? 592 : 592)}" cy="364" r="14" fill="#40639f"/>
   <path d="M${rtl ? W - 598 : 586} 364 h11 m-4 -4 l4 4 -4 4" stroke="#ffffff" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="${rtl ? `rotate(180 ${W - 592} 364)` : ''}"/>`;
 
   return frame(locale, H, body, { title: copy.title });
@@ -151,8 +151,8 @@ export function tagBoardVisual(locale) {
       const y = 86 + row * 44;
       cursor += w + 10;
       const active = i < 2;
-      return `<rect x="${X(x, w)}" y="${y}" width="${w}" height="32" rx="16" fill="${active ? '#4a8ec8' : '#fffcf7'}" stroke="${active ? '#4a8ec8' : '#e2dcd2'}"/>
-  <text x="${TX(rtl ? x + w / 2 : x + w / 2)}" y="${y + 21}" text-anchor="middle" font-family="${font}" font-size="11.5" fill="${active ? '#ffffff' : '#566072'}">${esc(tag)}</text>`;
+      return `<rect x="${X(x, w)}" y="${y}" width="${w}" height="32" rx="16" fill="${active ? '#40639f' : '#ffffff'}" stroke="${active ? '#40639f' : '#e3e8ef'}"/>
+  <text x="${TX(rtl ? x + w / 2 : x + w / 2)}" y="${y + 21}" text-anchor="middle" font-family="${font}" font-size="11.5" fill="${active ? '#ffffff' : '#4f5866'}">${esc(tag)}</text>`;
     })
     .join('\n  ');
 
@@ -160,17 +160,17 @@ export function tagBoardVisual(locale) {
     .map((name, i) => {
       const w = 96;
       const x = 24 + i * (w + 10);
-      return `<rect x="${X(x, w)}" y="184" width="${w}" height="30" rx="8" fill="#e7f2fb" stroke="#cfe3f4"/>
-  <text x="${TX(x + w / 2)}" y="204" text-anchor="middle" font-family="${font}" font-size="11" fill="#4a8ec8">${esc(name)}</text>`;
+      return `<rect x="${X(x, w)}" y="184" width="${w}" height="30" rx="8" fill="#f2f5f9" stroke="#dde5f0"/>
+  <text x="${TX(x + w / 2)}" y="204" text-anchor="middle" font-family="${font}" font-size="11" fill="#40639f">${esc(name)}</text>`;
     })
     .join('\n  ');
 
-  const body = `<text x="${TX(rtl ? 24 : 24)}" y="66" text-anchor="${anchor}" font-family="${font}" font-size="12.5" font-weight="700" fill="#1f2937">${esc(copy.heading)}</text>
+  const body = `<text x="${TX(rtl ? 24 : 24)}" y="66" text-anchor="${anchor}" font-family="${font}" font-size="12.5" font-weight="700" fill="#16202e">${esc(copy.heading)}</text>
   ${tagShapes}
   ${channelShapes}
-  <line x1="${X(24)}" y1="232" x2="${X(24 + 592)}" y2="232" stroke="#f0eee8"/>
-  <text x="${TX(rtl ? 24 : 24)}" y="250" text-anchor="${anchor}" font-family="${font}" font-size="11.5" fill="#566072">${esc(copy.count)}</text>
-  <rect x="${X(472, 144)}" y="176" width="144" height="38" rx="19" fill="#4a8ec8"/>
+  <line x1="${X(24)}" y1="232" x2="${X(24 + 592)}" y2="232" stroke="#f3f5f8"/>
+  <text x="${TX(rtl ? 24 : 24)}" y="250" text-anchor="${anchor}" font-family="${font}" font-size="11.5" fill="#4f5866">${esc(copy.count)}</text>
+  <rect x="${X(472, 144)}" y="176" width="144" height="38" rx="19" fill="#40639f"/>
   <text x="${TX(rtl ? 544 : 544)}" y="200" text-anchor="middle" font-family="${font}" font-size="11.5" fill="#ffffff">${esc(copy.send)}</text>`;
 
   return frame(locale, H, body, { title: copy.title });
@@ -212,9 +212,9 @@ export function analyticsVisual(locale) {
     .map((kpi, i) => {
       const w = 188;
       const x = 24 + i * (w + 10);
-      return `<rect x="${X(x, w)}" y="56" width="${w}" height="64" rx="12" fill="#fffcf7" stroke="#e2dcd2"/>
-  <text x="${TX(rtl ? x + 16 : x + 16)}" y="86" text-anchor="${anchor}" font-family="${font}" font-size="20" font-weight="700" fill="#4a8ec8">${esc(kpi.value)}</text>
-  <text x="${TX(rtl ? x + 16 : x + 16)}" y="106" text-anchor="${anchor}" font-family="${font}" font-size="10.5" fill="#6b7484">${esc(kpi.label)}</text>`;
+      return `<rect x="${X(x, w)}" y="56" width="${w}" height="64" rx="12" fill="#ffffff" stroke="#e3e8ef"/>
+  <text x="${TX(rtl ? x + 16 : x + 16)}" y="86" text-anchor="${anchor}" font-family="${font}" font-size="20" font-weight="700" fill="#40639f">${esc(kpi.value)}</text>
+  <text x="${TX(rtl ? x + 16 : x + 16)}" y="106" text-anchor="${anchor}" font-family="${font}" font-size="10.5" fill="#626b7a">${esc(kpi.label)}</text>`;
     })
     .join('\n  ');
 
@@ -240,14 +240,14 @@ export function analyticsVisual(locale) {
     .map((name, i) => {
       const x = 380 + i * 82;
       return `<circle cx="${TX(rtl ? x : x)}" cy="156" r="5" fill="${series[i].color}"/>
-  <text x="${TX(rtl ? x + 12 : x + 12)}" y="160" text-anchor="${anchor}" font-family="${font}" font-size="10" fill="#566072">${esc(name)}</text>`;
+  <text x="${TX(rtl ? x + 12 : x + 12)}" y="160" text-anchor="${anchor}" font-family="${font}" font-size="10" fill="#4f5866">${esc(name)}</text>`;
     })
     .join('\n  ');
 
   const body = `${kpiShapes}
-  <text x="${TX(rtl ? 24 : 24)}" y="160" text-anchor="${anchor}" font-family="${font}" font-size="12" font-weight="700" fill="#1f2937">${esc(copy.chart)}</text>
+  <text x="${TX(rtl ? 24 : 24)}" y="160" text-anchor="${anchor}" font-family="${font}" font-size="12" font-weight="700" fill="#16202e">${esc(copy.chart)}</text>
   ${legend}
-  <line x1="${X(24)}" y1="${baseY}" x2="${X(24 + 592)}" y2="${baseY}" stroke="#e6e4dd"/>
+  <line x1="${X(24)}" y1="${baseY}" x2="${X(24 + 592)}" y2="${baseY}" stroke="#e9edf2"/>
   ${bars}`;
 
   return frame(locale, H, body, { title: copy.title });
