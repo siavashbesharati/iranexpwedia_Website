@@ -10,9 +10,9 @@
   position: relative;
   overflow: hidden;
   padding-block: clamp(var(--space-6), 9vw, var(--space-7)) clamp(var(--space-5), 6vw, var(--space-6));
-  background: var(--deep);
-  color: var(--on-deep);
-  border-block-end: 3px solid var(--hot);
+  background: var(--band);
+  color: var(--text);
+  border-block-end: 1px solid var(--border);
 }
 
 .ix-hero-wash {
@@ -35,19 +35,19 @@
   line-height: 1.2;
   font-weight: 800;
   letter-spacing: 0;
-  color: var(--on-deep);
+  color: var(--text);
   margin-block: var(--space-2) var(--space-2);
   text-wrap: balance;
 }
 
 .ix-hero .lead {
   font-size: var(--step-1);
-  color: var(--on-deep-muted);
+  color: var(--text-muted);
   max-inline-size: 62ch;
 }
 
 .ix-hero .btn-row {
-  margin-block-start: var(--space-3);
+  margin-block-start: var(--space-4);
 }
 
 .ix-hero-chips {
@@ -55,8 +55,8 @@
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-3);
   margin: var(--space-4) 0 0;
-  padding: var(--space-2) 0 0;
-  border-block-start: 1px solid rgba(246, 240, 227, 0.22);
+  padding: var(--space-3) 0 0;
+  border-block-start: 1px solid var(--border);
   list-style: none;
 }
 
@@ -65,23 +65,23 @@
   align-items: center;
   gap: 0.5rem;
   font-size: var(--step--1);
-  color: var(--on-deep-muted);
+  color: var(--text-muted);
 }
 
 .ix-hero-chips a {
-  color: var(--on-deep);
+  color: var(--accent);
   text-decoration: none;
-  border-block-end: 1px dashed var(--border-strong);
+  border-block-end: 1px dashed var(--accent-soft);
 }
 
 .ix-hero-chips a:hover {
-  color: var(--on-deep);
-  border-block-end-color: var(--on-deep);
+  color: var(--accent-hover);
+  border-block-end-color: var(--accent);
 }
 
 .ix-hero-chips b {
   font-weight: 700;
-  color: var(--on-deep);
+  color: var(--text);
 }
 
 .ix-dot {
@@ -89,7 +89,7 @@
   block-size: 8px;
   border-radius: 50%;
   background: var(--success);
-  outline: 2px solid var(--firoza-soft);
+  outline: 2px solid var(--accent-soft);
   outline-offset: 2px;
   flex: none;
 }
@@ -97,7 +97,7 @@
 /* ------------------------------------------------------------- sections ---- */
 
 .ix-section {
-  padding-block: clamp(var(--space-5), 6vw, var(--space-6));
+  padding-block: clamp(var(--space-6), 8vw, var(--space-7));
 }
 
 .ix-section-tint {
@@ -401,96 +401,3 @@
   }
 }
 
-/* ------------------------------------------------------ on the deep field ----
-   Both heroes are one solid lapis band. The parts below are defined in
-   site.css with paper-coloured text and borders, so they are remapped here:
-   landing.css is last in the bundle, which is the only place the cascade
-   can reach them without raising specificity everywhere else. */
-
-.ix-hero .eyebrow,
-.hero .eyebrow {
-  color: var(--hot-mid);
-}
-
-.ix-hero .eyebrow::before,
-.hero .eyebrow::before {
-  background: var(--hot-mid);
-}
-
-.ix-hero .btn-primary,
-.hero .btn-primary {
-  background: var(--hot);
-  color: var(--text-on-accent);
-}
-
-.ix-hero .btn-primary:hover,
-.hero .btn-primary:hover {
-  background: var(--hot-deep);
-  color: var(--text-on-accent);
-}
-
-.ix-hero .btn-secondary,
-.ix-hero .btn-quiet,
-.hero .btn-secondary,
-.hero .btn-quiet {
-  background: transparent;
-  border-color: var(--on-deep-muted);
-  color: var(--on-deep);
-}
-
-.ix-hero .btn-secondary:hover,
-.ix-hero .btn-quiet:hover,
-.hero .btn-secondary:hover,
-.hero .btn-quiet:hover {
-  background: rgba(246, 240, 227, 0.08);
-  border-color: var(--on-deep);
-  color: var(--on-deep);
-}
-
-.ix-hero a:not(.btn),
-.hero a:not(.btn) {
-  color: var(--on-deep);
-}
-
-.ix-hero .check-list li::before,
-.hero .check-list li::before {
-  color: var(--hot-mid);
-}
-
-/* A paper card set on the band keeps ordinary ink inside it. */
-.ix-hero .card,
-.ix-hero .product-frame,
-.ix-hero .form-card,
-.hero .card,
-.hero .product-frame,
-.hero .form-card {
-  color: var(--text);
-  border-color: var(--deep);
-}
-
-.ix-hero .card h2,
-.ix-hero .card h3,
-.hero .card h2,
-.hero .card h3 {
-  color: var(--text);
-}
-
-/* Lists on the band: the shared rules give them paper ink or a paper fill. */
-.hero .check-list li {
-  color: var(--on-deep-muted);
-}
-
-.hero .channel-pills li {
-  background: transparent;
-  border-color: var(--on-deep-muted);
-  color: var(--on-deep-muted);
-}
-
-.hero .channel-pills a {
-  color: var(--on-deep);
-}
-
-.hero .product-caption,
-.ix-hero .product-caption {
-  color: var(--on-deep-muted);
-}

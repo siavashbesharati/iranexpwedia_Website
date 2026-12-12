@@ -22,79 +22,71 @@
 /* --- Design tokens ------------------------------------------------------- */
 
 :root {
-  /* Surfaces — warm paper. Flat: depth never separates content, so these
+  /* Surfaces — cool near-white. Flat: depth never separates content, so these
      fills and the hairlines below carry every boundary on the site. */
-  --bg: #f4eee2;
-  --surface: #fffcf4;
-  --tint: #ece2d0;
-  --tint-warm: #e6ddca;
-  --border: #d9ccb3;
-  --border-strong: #bfae8e;
+  --bg: #fbfbfd;
+  --surface: #ffffff;
+  --tint: #f2f4f7;
+  --band: #eef1f5;
+  --border: #e3e6ea;
+  --border-strong: #cdd3da;
   --rule: 1px solid var(--border);
   --rule-strong: 1px solid var(--border-strong);
 
-  /* Text — warm ink. Muted and subtle are dark enough to pass 4.5:1 on
-     --tint, the darkest fill they are used on. */
-  --text: #241c12;
-  --text-muted: #5f523f;
-  --text-subtle: #6a5d48;
-  --text-on-accent: #fffcf4;
+  /* Text — cool ink. Muted and subtle stay above 4.5:1 on --band, the darkest
+     fill they are used on, which is why they cannot get any lighter. */
+  --text: #16202e;
+  --text-muted: #5b6472;
+  --text-subtle: #626b7a;
+  --text-on-accent: #ffffff;
 
-  /* Lapis: the structural colour — solid fields, links, the primary button */
+  /* Lapis: the structural colour — links, rules, heading accents */
   --accent: #1f3c78;
   --accent-hover: #16294f;
   --accent-mid: #40639f;
-  --accent-soft: #c3cfe4;
-  --accent-softer: #e9edf5;
+  --accent-soft: #b9c6dd;
+  --accent-softer: #eaeef5;
   --accent-ring: #1f3c78;
 
-  /* Terracotta: the one hot accent — numerals, short rules, calls to action */
+  /* Terracotta: the one action colour — buttons, short rules, emphasis */
   --hot: #b4491f;
   --hot-deep: #8c3614;
-  --hot-mid: #cd784a;
-  --hot-soft: #e6c8b3;
-  --hot-softer: #f3e4d8;
-
-  /* Turquoise: status and positive marks only */
-  --firoza: #0f7c8c;
-  --firoza-soft: #cbe4e7;
-
-  /* Deep field: the solid band the hero and footer sit on */
-  --deep: #14264e;
-  --on-deep: #f6f0e3;
-  --on-deep-muted: #bcc6db;
+  --hot-mid: #b4491f;
+  --hot-soft: #e8cfc2;
+  --hot-softer: #f7ece6;
 
   /* Feedback */
   --success: #0f7c8c;
   --warn: #9a4a0c;
+  --danger: #b42318;
 
-  /* Spacing — 8px grid */
+  /* Spacing — 8px grid, opened up: sections breathe on a light ground */
   --space-1: 0.5rem;
   --space-2: 1rem;
   --space-3: 1.5rem;
   --space-4: 2rem;
   --space-5: 3rem;
-  --space-6: 4rem;
-  --space-7: 6rem;
+  --space-6: 4.5rem;
+  --space-7: 7rem;
 
-  /* Type scale — wider and more editorial than before: the display steps
-     grow hard so a headline can carry a whole band on its own. */
+  /* Type scale — the display steps grow so a headline holds a light band by
+     itself now that no dark field is doing the work. */
   --step--1: clamp(0.8rem, 0.78rem + 0.1vw, 0.87rem);
-  --step-0: clamp(0.96rem, 0.93rem + 0.12vw, 1.03rem);
-  --step-1: clamp(1.08rem, 1.04rem + 0.24vw, 1.22rem);
-  --step-2: clamp(1.28rem, 1.16rem + 0.5vw, 1.55rem);
-  --step-3: clamp(1.6rem, 1.34rem + 1vw, 2.2rem);
-  --step-4: clamp(2rem, 1.56rem + 1.9vw, 3.1rem);
-  --step-5: clamp(2.5rem, 1.8rem + 3vw, 4.1rem);
-  --step-6: clamp(3.1rem, 2rem + 5vw, 5.6rem);
+  --step-0: clamp(0.96rem, 0.93rem + 0.13vw, 1.06rem);
+  --step-1: clamp(1.1rem, 1.05rem + 0.26vw, 1.26rem);
+  --step-2: clamp(1.32rem, 1.18rem + 0.55vw, 1.62rem);
+  --step-3: clamp(1.7rem, 1.38rem + 1.1vw, 2.45rem);
+  --step-4: clamp(2.15rem, 1.6rem + 2.1vw, 3.5rem);
+  --step-5: clamp(2.7rem, 1.9rem + 3.4vw, 4.6rem);
+  --step-6: clamp(3.2rem, 2.05rem + 5.6vw, 6.2rem);
 
-  /* Radii — flat means near-square. The pill is retired on purpose: a tag is
-     a small rectangle, not a lozenge. */
-  --radius-xs: 0;
-  --radius-sm: 2px;
-  --radius: 2px;
-  --radius-lg: 4px;
-  --radius-pill: 2px;
+  /* Radii — soft corners, still flat: separation comes from fills and
+     hairlines, never from lift. */
+  --radius-xs: 2px;
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
 
   --font: 'Vazirmatn', 'Tahoma', 'Segoe UI', system-ui, sans-serif;
   --header-h: 72px;
@@ -230,17 +222,17 @@ ol {
 /* --- Layout primitives -------------------------------------------------- */
 
 .container {
-  width: min(var(--container), 92vw);
+  width: min(var(--container), 90vw);
   margin-inline: auto;
 }
 
 .container-narrow {
-  width: min(760px, 92vw);
+  width: min(820px, 92vw);
   margin-inline: auto;
 }
 
 .section {
-  padding-block: clamp(1.75rem, 4vw, 2.75rem);
+  padding-block: clamp(2.5rem, 6vw, 5rem);
 }
 
 .section-tight {
@@ -253,13 +245,13 @@ ol {
 }
 
 .section-warm {
-  background: var(--tint-warm);
+  background: var(--band);
   border-block: 1px solid var(--border);
 }
 
 .section-head {
   max-width: 44rem;
-  margin-block-end: var(--space-3);
+  margin-block-end: var(--space-4);
 }
 
 .section-head.is-centered {
@@ -357,6 +349,23 @@ ol {
 
 .btn-quiet:hover {
   background: var(--accent-softer);
+}
+
+/* Navy carries structure; terracotta is reserved for the conversion action on a view. */
+.hero .btn-primary,
+.ix-hero .btn-primary,
+.cta-band .btn-primary,
+.form-card .btn-primary {
+  background: var(--hot);
+  border-color: var(--hot);
+}
+
+.hero .btn-primary:hover,
+.ix-hero .btn-primary:hover,
+.cta-band .btn-primary:hover,
+.form-card .btn-primary:hover {
+  background: var(--hot-deep);
+  border-color: var(--hot-deep);
 }
 
 .btn-lg {
@@ -612,9 +621,10 @@ ol {
 
 .hero {
   position: relative;
-  padding-block: clamp(var(--space-5), 7vw, var(--space-6));
-  background: var(--deep);
-  color: var(--on-deep);
+  padding-block: clamp(var(--space-6), 8vw, var(--space-7));
+  background: var(--band);
+  color: var(--text);
+  border-block-end: 1px solid var(--border);
 }
 
 .hero-grid {
@@ -626,26 +636,26 @@ ol {
 
 .hero h1 {
   margin-block-end: var(--space-2);
-  color: var(--on-deep);
+  color: var(--text);
   font-size: var(--step-6);
 }
 
 .hero .lead {
-  font-size: clamp(1.08rem, 1rem + 0.45vw, 1.3rem);
+  font-size: clamp(1.1rem, 1rem + 0.5vw, 1.35rem);
   margin-block-end: var(--space-3);
-  color: var(--on-deep-muted);
+  color: var(--text-muted);
 }
 
 .hero-note {
   margin-block-start: var(--space-2);
   font-size: var(--step--1);
-  color: var(--on-deep-muted);
+  color: var(--text-subtle);
   max-width: 34rem;
 }
 
 .hero-page {
   padding-block: clamp(var(--space-4), 5vw, var(--space-5));
-  background: var(--tint);
+  background: var(--bg);
   border-block-end: 1px solid var(--border);
 }
 
@@ -872,9 +882,9 @@ ol {
   position: relative;
   padding: var(--space-2);
   background: var(--surface);
-  border: 1px solid var(--border);
-  border-block-start: 3px solid var(--hot);
-  border-radius: var(--radius);
+  border: 1px solid var(--border-strong);
+  border-inline-start: 3px solid var(--hot);
+  border-radius: var(--radius-lg);
 }
 
 .product-frame svg {
@@ -1080,7 +1090,7 @@ ol {
 }
 
 .form-status[data-state='error'] {
-  color: #b42318;
+  color: var(--danger);
 }
 
 .form-status[data-state='success'] {
@@ -1311,43 +1321,33 @@ ol {
 /* --- Final CTA band ----------------------------------------------------- */
 
 .cta-band {
-  background: var(--accent);
-  color: var(--on-deep);
-  padding: clamp(var(--space-5), 6vw, var(--space-6)) clamp(var(--space-3), 4vw, var(--space-4));
+  background: var(--tint);
+  color: var(--text);
+  border-block: 1px solid var(--border);
+  padding: clamp(var(--space-6), 7vw, var(--space-7)) clamp(var(--space-3), 4vw, var(--space-4));
   text-align: center;
 }
 
-.cta-band h2,
-.cta-band p {
-  color: var(--on-deep);
+.cta-band h2 {
+  color: var(--text);
 }
 
 .cta-band p {
   max-width: 34rem;
   margin-inline: auto;
-  opacity: 0.92;
-}
-
-.cta-band .btn-primary {
-  background: var(--hot);
-  color: var(--text-on-accent);
-}
-
-.cta-band .btn-primary:hover {
-  background: var(--hot-deep);
-  color: var(--text-on-accent);
+  color: var(--text-muted);
 }
 
 .cta-band .btn-secondary {
-  background: transparent;
-  border-color: rgba(255, 255, 255, 0.55);
-  color: var(--text-on-accent);
+  background: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--accent);
 }
 
 .cta-band .btn-secondary:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: var(--text-on-accent);
-  color: var(--text-on-accent);
+  background: var(--accent-softer);
+  border-color: var(--accent);
+  color: var(--accent-hover);
 }
 
 .cta-band .btn-row {
@@ -1634,10 +1634,10 @@ ol {
 
 .site-footer {
   margin-block-start: 0;
-  background: var(--deep);
-  color: var(--on-deep-muted);
-  border-block-start: 3px solid var(--hot);
-  padding-block: var(--space-6) var(--space-4);
+  background: var(--band);
+  color: var(--text-muted);
+  border-block-start: 3px solid var(--accent);
+  padding-block: var(--space-7) var(--space-4);
 }
 
 .footer-grid {
@@ -1648,10 +1648,14 @@ ol {
 
 .footer-grid h4 {
   font-size: var(--step--1);
+  color: var(--text);
+  margin-block-end: var(--space-1);
+}
+
+/* Tracking pulls Persian glyphs apart, so the Latin treatment is opt-in. */
+[dir='ltr'] .footer-grid h4 {
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--on-deep);
-  margin-block-end: var(--space-1);
 }
 
 .footer-grid ul {
@@ -1659,20 +1663,20 @@ ol {
   padding: 0;
   margin: 0;
   display: grid;
-  gap: 0.4rem;
+  gap: 0.5rem;
 }
 
 .footer-grid a {
-  color: var(--on-deep-muted);
+  color: var(--text-muted);
   font-size: var(--step--1);
 }
 
 .footer-grid a:hover {
-  color: var(--on-deep);
+  color: var(--accent);
 }
 
 .footer-about p {
-  color: var(--on-deep-muted);
+  color: var(--text-muted);
   font-size: var(--step--1);
   max-width: 24rem;
 }
@@ -1691,11 +1695,11 @@ ol {
   gap: var(--space-2);
   align-items: center;
   justify-content: space-between;
-  margin-block-start: var(--space-3);
+  margin-block-start: var(--space-4);
   padding-block-start: var(--space-2);
-  border-block-start: 1px solid rgba(246, 240, 227, 0.2);
+  border-block-start: 1px solid var(--border);
   font-size: var(--step--1);
-  color: var(--on-deep-muted);
+  color: var(--text-subtle);
 }
 
 /* --- Sticky mobile action bar ------------------------------------------ */
@@ -1942,13 +1946,14 @@ ol {
   margin-block: var(--space-2);
   padding: var(--space-2);
   border-radius: var(--radius-sm);
-  background: #1a2433;
-  color: #fff;
+  background: var(--band);
+  color: var(--text);
+  border: 1px solid var(--border);
 }
 
 .contract-toolbar p {
   margin: 0;
-  color: #d4e3f0;
+  color: var(--text-muted);
   font-size: var(--step--1);
 }
 
@@ -2051,7 +2056,7 @@ ol {
   margin-block: 0.5rem 0.9rem;
   padding: 0.5rem 0.75rem;
   border: 1px dashed var(--border-strong);
-  border-radius: 4px;
+  border-radius: var(--radius-sm);
   white-space: pre-wrap;
 }
 
@@ -2146,9 +2151,9 @@ ol {
   position: relative;
   overflow: hidden;
   padding-block: clamp(var(--space-6), 9vw, var(--space-7)) clamp(var(--space-5), 6vw, var(--space-6));
-  background: var(--deep);
-  color: var(--on-deep);
-  border-block-end: 3px solid var(--hot);
+  background: var(--band);
+  color: var(--text);
+  border-block-end: 1px solid var(--border);
 }
 
 .ix-hero-wash {
@@ -2171,19 +2176,19 @@ ol {
   line-height: 1.2;
   font-weight: 800;
   letter-spacing: 0;
-  color: var(--on-deep);
+  color: var(--text);
   margin-block: var(--space-2) var(--space-2);
   text-wrap: balance;
 }
 
 .ix-hero .lead {
   font-size: var(--step-1);
-  color: var(--on-deep-muted);
+  color: var(--text-muted);
   max-inline-size: 62ch;
 }
 
 .ix-hero .btn-row {
-  margin-block-start: var(--space-3);
+  margin-block-start: var(--space-4);
 }
 
 .ix-hero-chips {
@@ -2191,8 +2196,8 @@ ol {
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-3);
   margin: var(--space-4) 0 0;
-  padding: var(--space-2) 0 0;
-  border-block-start: 1px solid rgba(246, 240, 227, 0.22);
+  padding: var(--space-3) 0 0;
+  border-block-start: 1px solid var(--border);
   list-style: none;
 }
 
@@ -2201,23 +2206,23 @@ ol {
   align-items: center;
   gap: 0.5rem;
   font-size: var(--step--1);
-  color: var(--on-deep-muted);
+  color: var(--text-muted);
 }
 
 .ix-hero-chips a {
-  color: var(--on-deep);
+  color: var(--accent);
   text-decoration: none;
-  border-block-end: 1px dashed var(--border-strong);
+  border-block-end: 1px dashed var(--accent-soft);
 }
 
 .ix-hero-chips a:hover {
-  color: var(--on-deep);
-  border-block-end-color: var(--on-deep);
+  color: var(--accent-hover);
+  border-block-end-color: var(--accent);
 }
 
 .ix-hero-chips b {
   font-weight: 700;
-  color: var(--on-deep);
+  color: var(--text);
 }
 
 .ix-dot {
@@ -2225,7 +2230,7 @@ ol {
   block-size: 8px;
   border-radius: 50%;
   background: var(--success);
-  outline: 2px solid var(--firoza-soft);
+  outline: 2px solid var(--accent-soft);
   outline-offset: 2px;
   flex: none;
 }
@@ -2233,7 +2238,7 @@ ol {
 /* ------------------------------------------------------------- sections ---- */
 
 .ix-section {
-  padding-block: clamp(var(--space-5), 6vw, var(--space-6));
+  padding-block: clamp(var(--space-6), 8vw, var(--space-7));
 }
 
 .ix-section-tint {
@@ -2537,96 +2542,3 @@ ol {
   }
 }
 
-/* ------------------------------------------------------ on the deep field ----
-   Both heroes are one solid lapis band. The parts below are defined in
-   site.css with paper-coloured text and borders, so they are remapped here:
-   landing.css is last in the bundle, which is the only place the cascade
-   can reach them without raising specificity everywhere else. */
-
-.ix-hero .eyebrow,
-.hero .eyebrow {
-  color: var(--hot-mid);
-}
-
-.ix-hero .eyebrow::before,
-.hero .eyebrow::before {
-  background: var(--hot-mid);
-}
-
-.ix-hero .btn-primary,
-.hero .btn-primary {
-  background: var(--hot);
-  color: var(--text-on-accent);
-}
-
-.ix-hero .btn-primary:hover,
-.hero .btn-primary:hover {
-  background: var(--hot-deep);
-  color: var(--text-on-accent);
-}
-
-.ix-hero .btn-secondary,
-.ix-hero .btn-quiet,
-.hero .btn-secondary,
-.hero .btn-quiet {
-  background: transparent;
-  border-color: var(--on-deep-muted);
-  color: var(--on-deep);
-}
-
-.ix-hero .btn-secondary:hover,
-.ix-hero .btn-quiet:hover,
-.hero .btn-secondary:hover,
-.hero .btn-quiet:hover {
-  background: rgba(246, 240, 227, 0.08);
-  border-color: var(--on-deep);
-  color: var(--on-deep);
-}
-
-.ix-hero a:not(.btn),
-.hero a:not(.btn) {
-  color: var(--on-deep);
-}
-
-.ix-hero .check-list li::before,
-.hero .check-list li::before {
-  color: var(--hot-mid);
-}
-
-/* A paper card set on the band keeps ordinary ink inside it. */
-.ix-hero .card,
-.ix-hero .product-frame,
-.ix-hero .form-card,
-.hero .card,
-.hero .product-frame,
-.hero .form-card {
-  color: var(--text);
-  border-color: var(--deep);
-}
-
-.ix-hero .card h2,
-.ix-hero .card h3,
-.hero .card h2,
-.hero .card h3 {
-  color: var(--text);
-}
-
-/* Lists on the band: the shared rules give them paper ink or a paper fill. */
-.hero .check-list li {
-  color: var(--on-deep-muted);
-}
-
-.hero .channel-pills li {
-  background: transparent;
-  border-color: var(--on-deep-muted);
-  color: var(--on-deep-muted);
-}
-
-.hero .channel-pills a {
-  color: var(--on-deep);
-}
-
-.hero .product-caption,
-.ix-hero .product-caption {
-  color: var(--on-deep-muted);
-}
