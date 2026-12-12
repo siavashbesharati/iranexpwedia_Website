@@ -247,6 +247,7 @@ export function contractPage(locale, assets) {
       path,
       navKey: null,
       pageId: 'contract_template',
+      bodyClass: 'contract-page',
       title: text.title,
       description: text.description,
       schema: [breadcrumbSchema(locale, trail.map((item) => ({ ...item, href: localePath(path, locale) })))],

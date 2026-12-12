@@ -346,7 +346,7 @@ export function testimonialBlock(locale, { title, lead, variant = 'product' } = 
     <div class="testimonial-dots" id="testimonial-dots" data-label="${esc(str.reviewLabel)}"></div>
     <script type="application/json" id="testimonial-data">${JSON.stringify(payload).replace(/</g, '\\u003c')}</script>
   </div>
-${kilim()}</section>`;
+</section>`;
 }
 
 /* ------------------------------------------------------------------- forms */
@@ -477,16 +477,4 @@ export function checkList(items) {
 
 export function arrowList(items) {
   return `<ul class="arrow-list">${items.map((item) => `<li>${markPlaceholders(item)}</li>`).join('')}</ul>`;
-}
-
-/**
- * The kilim course: the stepped-diamond band that closes a section. It is the
- * identity's signature, so section transitions use it instead of a plain rule.
- * Decorative only — the pattern carries no information.
- */
-export function kilim({ variant = '', className = '', tight = false } = {}) {
-  const cls = ['kilim', tight ? 'is-tight' : '', variant ? `is-${variant}` : '', className]
-    .filter(Boolean)
-    .join(' ');
-  return `<div class="${esc(cls)}" aria-hidden="true"></div>`;
 }
