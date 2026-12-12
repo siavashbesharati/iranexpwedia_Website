@@ -10,8 +10,9 @@
   position: relative;
   overflow: hidden;
   padding-block: clamp(var(--space-6), 9vw, var(--space-7)) clamp(var(--space-5), 6vw, var(--space-6));
-  border-block-end: 1px solid var(--border);
-  background: linear-gradient(180deg, var(--accent-softer) 0%, var(--bg) 78%);
+  background: var(--deep);
+  color: var(--on-deep);
+  border-block-end: 3px solid var(--hot);
 }
 
 .ix-hero-wash {
@@ -21,10 +22,7 @@
   inline-size: 60vw;
   block-size: 60vw;
   max-inline-size: 780px;
-  max-block-size: 780px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 50%, rgba(74, 142, 200, 0.16), rgba(74, 142, 200, 0) 62%);
-  pointer-events: none;
+  display: none;
 }
 
 .ix-hero-inner {
@@ -33,17 +31,18 @@
 }
 
 .is-landing .ix-hero h1 {
-  font-size: var(--step-5);
-  line-height: 1.25;
+  font-size: var(--step-6);
+  line-height: 1.2;
   font-weight: 800;
-  letter-spacing: -0.015em;
+  letter-spacing: 0;
+  color: var(--on-deep);
   margin-block: var(--space-2) var(--space-2);
   text-wrap: balance;
 }
 
 .ix-hero .lead {
   font-size: var(--step-1);
-  color: var(--text-muted);
+  color: var(--on-deep-muted);
   max-inline-size: 62ch;
 }
 
@@ -57,7 +56,7 @@
   gap: var(--space-2) var(--space-3);
   margin: var(--space-4) 0 0;
   padding: var(--space-2) 0 0;
-  border-block-start: 1px solid var(--border);
+  border-block-start: 1px solid rgba(246, 240, 227, 0.22);
   list-style: none;
 }
 
@@ -66,22 +65,23 @@
   align-items: center;
   gap: 0.5rem;
   font-size: var(--step--1);
-  color: var(--text-subtle);
+  color: var(--on-deep-muted);
 }
 
 .ix-hero-chips a {
-  color: var(--text-muted);
+  color: var(--on-deep);
   text-decoration: none;
   border-block-end: 1px dashed var(--border-strong);
 }
 
 .ix-hero-chips a:hover {
-  color: var(--accent-hover);
+  color: var(--on-deep);
+  border-block-end-color: var(--on-deep);
 }
 
 .ix-hero-chips b {
   font-weight: 700;
-  color: var(--text);
+  color: var(--on-deep);
 }
 
 .ix-dot {
@@ -89,7 +89,8 @@
   block-size: 8px;
   border-radius: 50%;
   background: var(--success);
-  box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.12);
+  outline: 2px solid var(--firoza-soft);
+  outline-offset: 2px;
   flex: none;
 }
 
@@ -118,15 +119,19 @@
   flex-direction: column;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
+  border-block-start: 3px solid var(--accent);
+  border-radius: var(--radius);
   overflow: hidden;
-  transition: box-shadow 0.22s ease, translate 0.22s ease;
+  transition: border-color var(--dur) ease;
 }
 
 .ix-product:hover {
-  box-shadow: var(--shadow-lg);
-  translate: 0 -3px;
+  border-color: var(--border-strong);
+  border-block-start-color: var(--hot);
+}
+
+.ix-product:hover .ix-product-category {
+  color: var(--hot-deep);
 }
 
 .ix-product-head {
@@ -158,7 +163,7 @@
 .ix-product-visual {
   margin-block: var(--space-3);
   padding: var(--space-2);
-  background: linear-gradient(180deg, var(--accent-softer), var(--surface));
+  background: var(--tint);
   border-block: 1px solid var(--border);
 }
 
@@ -216,7 +221,6 @@
   border: 1px solid var(--border);
   border-radius: var(--radius);
   padding: var(--space-2) var(--space-3) var(--space-3);
-  box-shadow: var(--shadow-sm);
 }
 
 .ix-agent h3 {
@@ -395,4 +399,98 @@
     transition: none;
     translate: none;
   }
+}
+
+/* ------------------------------------------------------ on the deep field ----
+   Both heroes are one solid lapis band. The parts below are defined in
+   site.css with paper-coloured text and borders, so they are remapped here:
+   landing.css is last in the bundle, which is the only place the cascade
+   can reach them without raising specificity everywhere else. */
+
+.ix-hero .eyebrow,
+.hero .eyebrow {
+  color: var(--hot-mid);
+}
+
+.ix-hero .eyebrow::before,
+.hero .eyebrow::before {
+  background: var(--hot-mid);
+}
+
+.ix-hero .btn-primary,
+.hero .btn-primary {
+  background: var(--hot);
+  color: var(--text-on-accent);
+}
+
+.ix-hero .btn-primary:hover,
+.hero .btn-primary:hover {
+  background: var(--hot-deep);
+  color: var(--text-on-accent);
+}
+
+.ix-hero .btn-secondary,
+.ix-hero .btn-quiet,
+.hero .btn-secondary,
+.hero .btn-quiet {
+  background: transparent;
+  border-color: var(--on-deep-muted);
+  color: var(--on-deep);
+}
+
+.ix-hero .btn-secondary:hover,
+.ix-hero .btn-quiet:hover,
+.hero .btn-secondary:hover,
+.hero .btn-quiet:hover {
+  background: rgba(246, 240, 227, 0.08);
+  border-color: var(--on-deep);
+  color: var(--on-deep);
+}
+
+.ix-hero a:not(.btn),
+.hero a:not(.btn) {
+  color: var(--on-deep);
+}
+
+.ix-hero .check-list li::before,
+.hero .check-list li::before {
+  color: var(--hot-mid);
+}
+
+/* A paper card set on the band keeps ordinary ink inside it. */
+.ix-hero .card,
+.ix-hero .product-frame,
+.ix-hero .form-card,
+.hero .card,
+.hero .product-frame,
+.hero .form-card {
+  color: var(--text);
+  border-color: var(--deep);
+}
+
+.ix-hero .card h2,
+.ix-hero .card h3,
+.hero .card h2,
+.hero .card h3 {
+  color: var(--text);
+}
+
+/* Lists on the band: the shared rules give them paper ink or a paper fill. */
+.hero .check-list li {
+  color: var(--on-deep-muted);
+}
+
+.hero .channel-pills li {
+  background: transparent;
+  border-color: var(--on-deep-muted);
+  color: var(--on-deep-muted);
+}
+
+.hero .channel-pills a {
+  color: var(--on-deep);
+}
+
+.hero .product-caption,
+.ix-hero .product-caption {
+  color: var(--on-deep-muted);
 }

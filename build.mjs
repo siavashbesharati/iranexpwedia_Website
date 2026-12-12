@@ -83,6 +83,13 @@ async function buildAssets() {
   const css = `${siteCss}\n\n${landingCss}`;
   const js = await fs.readFile(path.join(root, 'src/assets/js/site.js'), 'utf8');
 
+  // The site is flat: nothing may separate content by lifting it off the page.
+  // Comments are stripped first so this file cannot explain the rule and fail it.
+  const depth = css.replace(/\/\*[\s\S]*?\*\//g, '').match(/\b(box-shadow|text-shadow|backdrop-filter|filter)\s*:[^;}]*|\b[a-z-]*gradient\(/g);
+  if (depth) {
+    throw new Error(`Flat contract broken in the stylesheet:\n  ${depth.join('\n  ')}`);
+  }
+
   const cssName = `site.${hash(css)}.css`;
   const jsName = `site.${hash(js)}.js`;
 
