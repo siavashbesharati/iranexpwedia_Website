@@ -1,20 +1,19 @@
 import { esc } from '../lib/html.mjs';
-import { t, tList, localizeDigits } from '../lib/i18n.mjs';
+import { t, tList } from '../lib/i18n.mjs';
 import { routes, localePath } from '../lib/routes.mjs';
 import { site, primaryCta, processSteps } from '../data/site.mjs';
 import { products } from '../data/products.mjs';
 import { faq } from '../data/pages.mjs';
 import { layout, organizationSchema, websiteSchema, itemListSchema } from '../templates/layout.mjs';
-import { faqBlock, testimonialBlock, ctaBand, checkList, kilim } from '../templates/components.mjs';
+import { faqBlock, testimonialBlock, ctaBand, checkList } from '../templates/components.mjs';
 import { iconTile } from '../templates/icons.mjs';
 import { classroomVisual, storefrontVisual } from '../templates/product-visuals.mjs';
 import { unifiedInboxVisual } from '../templates/visuals.mjs';
 
 /**
- * Homepage: IranExpedia as a company, in the Kashi identity — a lapis hero
- * field, the three live products as a tiled wall, then what the same team
- * builds on top of them. Prices live on the product pages, not here, so there
- * is exactly one place to update a plan.
+ * Homepage: IranExpedia as a company. Three products first, then what the same
+ * team builds on top of them — AI agents and custom software. Prices live on the
+ * product pages, not here, so there is exactly one place to update a plan.
  */
 
 const heroVisual = {
@@ -58,33 +57,22 @@ const agents = [
   },
 ];
 
-function mark(locale, n, title, text) {
-  return `<div class="ix-mark">
-      <span class="ix-numeral" aria-hidden="true">${esc(localizeDigits(String(n).padStart(2, '0'), locale))}</span>
-      <div>
-        <h2>${esc(t(title, locale))}</h2>
-        ${text ? `<p>${esc(t(text, locale))}</p>` : ''}
-      </div>
-    </div>`;
-}
-
 function productCard(locale, product, i) {
   const visual = heroVisual[product.key];
   const bullets = tList(product.bullets || (product.hero && product.hero.bullets) || product.pitch, locale).slice(0, 3);
-  return `<article class="ix-product reveal">
-  <div class="ix-product-arch" aria-hidden="true">${visual ? visual(locale) : ''}</div>
+  return `<article class="ix-product reveal" style="--i:${i}">
   <div class="ix-product-head">
-    <span class="ix-product-no" aria-hidden="true">${esc(localizeDigits(String(i + 1).padStart(2, '0'), locale))}</span>
     <p class="ix-product-category">${esc(t(product.category, locale))}</p>
     <h3>${esc(t(product.name, locale))}</h3>
     <p class="ix-product-pitch">${esc(t(product.pitch, locale))}</p>
   </div>
+  <div class="ix-product-visual" aria-hidden="true">${visual ? visual(locale) : ''}</div>
   <ul class="ix-product-points">
     ${bullets.map((b) => `<li>${esc(b)}</li>`).join('')}
   </ul>
   <div class="ix-product-actions">
     <a class="btn btn-primary btn-sm" href="${esc(localePath(`/${product.route}`, locale))}" data-event="product_page_open" data-event-location="${esc(product.key)}_card">${esc(t({ fa: 'صفحه‌ی محصول', en: 'Product page' }, locale))}</a>
-    <a class="ix-product-link" href="${esc(product.url)}" target="_blank" rel="noopener" dir="ltr" data-event="product_app_open" data-event-location="${esc(product.key)}_card">${esc(product.domain)}</a>
+    <a class="link-arrow" href="${esc(product.url)}" target="_blank" rel="noopener" dir="ltr" data-event="product_app_open" data-event-location="${esc(product.key)}_card">${esc(product.domain)}</a>
   </div>
 </article>`;
 }
@@ -92,14 +80,15 @@ function productCard(locale, product, i) {
 export function homePage(locale, assets) {
   const name = t(site.name, locale);
 
-  const hero = `<section class="ix-hero field-deep">
+  const hero = `<section class="ix-hero">
+  <div class="ix-hero-wash" aria-hidden="true"></div>
   <div class="container ix-hero-inner">
     <p class="eyebrow">${esc(t({ fa: 'گروه نرم‌افزار ایران اکسپدیا', en: 'IranExpedia — a software group' }, locale))}</p>
-    <h1><em>${esc(t({ fa: 'سه محصول', en: 'Three products' }, locale))}</em> ${esc(
+    <h1>${esc(
       t(
         {
-          fa: 'که روزانه کار می‌کنند — و تیمی که بقیه‌ی راه را برای شما می‌سازد.',
-          en: 'that work every day — and a team that builds whatever is missing.',
+          fa: 'سه محصول که روزانه کار می‌کنند — و تیمی که بقیه‌ی راه را برای شما می‌سازد.',
+          en: 'Three products that work every day — and a team that builds whatever is missing.',
         },
         locale
       )
@@ -120,98 +109,91 @@ export function homePage(locale, assets) {
     <ul class="ix-hero-chips">
       ${products
         .map(
-          (p) => `<li class="ix-chip">
-        <a href="${esc(p.url)}" target="_blank" rel="noopener" data-event="product_app_open" data-event-location="hero_chip">
-          <span class="ix-chip-domain"><span class="ix-tile-dot" aria-hidden="true"></span><span dir="ltr">${esc(p.domain)}</span></span>
-          <span class="ix-chip-name">${esc(t(p.name, locale))}</span>
-        </a>
-      </li>`
+          (p) => `<li><span class="ix-dot" aria-hidden="true"></span><a href="${esc(p.url)}" target="_blank" rel="noopener" dir="ltr">${esc(p.domain)}</a><b>${esc(t(p.name, locale))}</b></li>`
         )
         .join('')}
     </ul>
   </div>
-  ${kilim({ variant: 'deep', className: 'ix-kilim-band' })}
 </section>`;
 
   const grid = `<section class="ix-section" id="products">
   <div class="container">
-    ${mark(
-      locale,
-      1,
-      { fa: 'محصولات ایران اکسپدیا', en: 'The IranExpedia products' },
-      { fa: 'هر سه آنلاین است، کاربر واقعی دارد و پشتیبانی فارسی می‌گیرد. روی هر کدام کلیک کنید تا قابلیت‌ها و قیمت را ببینید.', en: 'All three are live, have real users and Persian support. Pick one to see features and pricing.' }
-    )}
-    <div class="ix-product-wall">
+    <div class="section-head">
+      <p class="eyebrow">${esc(t({ fa: 'محصولات ما', en: 'Our products' }, locale))}</p>
+      <h2>${esc(t({ fa: 'سه نرم‌افزار، ساخته‌شده و نگه‌داشته‌شده توسط همین تیم', en: 'Three pieces of software, built and run by this same team' }, locale))}</h2>
+      <p>${esc(
+        t(
+          { fa: 'هر سه آنلاین است، کاربر واقعی دارد و پشتیبانی فارسی می‌گیرد. روی هر کدام کلیک کنید تا قابلیت‌ها و قیمت را ببینید.', en: 'All three are live, have real users and Persian support. Pick one to see features and pricing.' },
+          locale
+        )
+      )}</p>
+    </div>
+    <div class="ix-product-grid">
       ${products.map((p, i) => productCard(locale, p, i)).join('\n')}
     </div>
   </div>
 </section>`;
 
-  const agentCards = `<section class="ix-section ix-section-sand" id="ai">
-  <div class="container ix-split">
-    <div>
-      ${mark(
-        locale,
-        2,
-        { fa: 'ایران اکسپدیا فقط محصول نمی‌فروشد', en: 'IranExpedia does not only sell products' },
-        { fa: 'همان تیمی که این سه محصول را ساخته، ایجنت هوش مصنوعی و نرم‌افزار اختصاصی هم برای شرکت شما می‌سازد — روی داده‌ها و سیستم‌های خودتان.', en: 'The same team that built these three products will also build AI agents and custom software for your company — on your own data and systems.' }
-      )}
-      ${checkList(
-        tList(
-          {
-            fa: [
-              'ابتدا نیاز را با شما می‌نویسیم، بعد قیمت می‌دهیم',
-              'کد و دیتابیس مال شماست؛ خروجی مستند تحویل می‌شود',
-              'هم‌زمان با محصول‌های خودمان نگهداری می‌شود',
-            ],
-            en: [
-              'We write the requirement with you first, then price it',
-              'The code and the data stay yours; handover is documented',
-              'Maintained with the same rigour as our own products',
-            ],
-          },
-          locale
-        )
-      )}
-      <p class="ix-note">${esc(
-        t(
-          { fa: 'قیمت این کارها جلسه‌ای تعیین می‌شود؛ بسته به دامنه‌ی کار، از یک ماژول کوچک تا پروژه‌ی چندماهه.', en: 'This work is priced per engagement — from one small module to a multi-month project, depending on the scope.' },
-          locale
-        )
-      )}</p>
-    </div>
-    <div class="ix-agent-wall">
-      ${agents
-        .map(
-          (a) => `<article class="ix-agent reveal">
+  const agentCards = `<section class="ix-section ix-section-tint" id="ai">
+  <div class="container">
+    <div class="split split-top">
+      <div>
+        <p class="eyebrow">${esc(t({ fa: 'هوش مصنوعی و سفارش‌سازی', en: 'AI agents and customization' }, locale))}</p>
+        <h2>${esc(t({ fa: 'ایران اکسپدیا فقط محصول نمی‌فروشد', en: 'IranExpedia does not only sell products' }, locale))}</h2>
+        <p class="lead">${esc(
+          t(
+            { fa: 'همان تیمی که این سه محصول را ساخته، ایجنت هوش مصنوعی و نرم‌افزار اختصاصی هم برای شرکت شما می‌سازد — روی داده‌ها و سیستم‌های خودتان.', en: 'The same team that built these three products will also build AI agents and custom software for your company — on your own data and systems.' },
+            locale
+          )
+        )}</p>
+        ${checkList(
+          tList(
+            {
+              fa: [
+                'ابتدا نیاز را با شما می‌نویسیم، بعد قیمت می‌دهیم',
+                'کد و دیتابیس مال شماست؛ خروجی مستند تحویل می‌شود',
+                'هم‌زمان با محصول‌های خودمان نگهداری می‌شود',
+              ],
+              en: [
+                'We write the requirement with you first, then price it',
+                'The code and the data stay yours; handover is documented',
+                'Maintained with the same rigour as our own products',
+              ],
+            },
+            locale
+          )
+        )}
+      </div>
+      <div class="ix-agent-grid">
+        ${agents
+          .map(
+            (a) => `<article class="ix-agent reveal">
         ${iconTile(a.icon)}
         <h3>${esc(t(a.title, locale))}</h3>
-        <p>${esc(t(a.text, locale))}</p>
+        <p class="muted">${esc(t(a.text, locale))}</p>
       </article>`
-        )
-        .join('\n')}
-      <a class="ix-agent-cta" href="${esc(localePath(routes.services, locale))}" data-event="services_open" data-event-location="ai">
-        ${esc(t({ fa: 'خدمات کامل‌تر ایران اکسپدیا را ببینید', en: 'See the full IranExpedia service list' }, locale))}
-        <span aria-hidden="true">→</span>
-      </a>
+          )
+          .join('\n')}
+        <a class="ix-agent-cta" href="${esc(localePath(routes.services, locale))}" data-event="services_open" data-event-location="ai">
+          ${esc(t({ fa: 'خدمات کامل‌تر ایران اکسپدیا را ببینید', en: 'See the full IranExpedia service list' }, locale))}
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
     </div>
   </div>
-  ${kilim()}
 </section>`;
 
-  const steps = `<section class="ix-section ix-section-deep field-deep" id="how">
+  const steps = `<section class="ix-section" id="how">
   <div class="container">
-    ${mark(
-      locale,
-      3,
-      { fa: 'از گفتگو تا نگهداری، یک تیم', en: 'From conversation to upkeep, one team' },
-      { fa: 'همان مسیری که روی ایران‌روم، اکسورا و بیدار اجرا می‌شود.', en: 'The same path we run on IranRoom, Exsora and Bidar.' }
-    )}
+    <div class="section-head">
+      <p class="eyebrow">${esc(t({ fa: 'روش کار', en: 'How we work' }, locale))}</p>
+      <h2>${esc(t({ fa: 'از گفتگو تا نگهداری، یک تیم', en: 'From conversation to upkeep, one team' }, locale))}</h2>
+    </div>
     <ol class="ix-steps">
       ${processSteps
         .map(
-          (step, i) => `<li class="ix-step reveal">
-      <span class="ix-step-num">${esc(localizeDigits(String(i + 1).padStart(2, '0'), locale))}</span>
+          (step, i) => `<li class="reveal" style="--i:${i}">
+      <span class="ix-step-num">${esc(step.step)}</span>
       <strong>${esc(t(step.title, locale))}</strong>
       <span>${esc(t(step.text, locale))}</span>
     </li>`
@@ -221,15 +203,17 @@ export function homePage(locale, assets) {
   </div>
 </section>`;
 
-  const company = `<section class="ix-section" id="company">
+  const company = `<section class="ix-section ix-section-tint" id="company">
   <div class="container ix-company">
     <div>
-      ${mark(
-        locale,
-        4,
-        { fa: 'یک شرکت مادر، سه محصول', en: 'One parent, three products' },
-        { fa: 'ایران‌روم، اکسورا و بیدار از یک تیم بیرون آمده‌اند: همان مهندسان، همان زیرساخت داخلی، همان پشتیبانی. چیزی که در یکی جواب داده، به دو تای دیگر هم اضافه می‌شود.', en: 'IranRoom, Exsora and Bidar came out of one team: the same engineers, the same local infrastructure, the same support. What works in one of them gets added to the other two.' }
-      )}
+      <p class="eyebrow">${esc(t({ fa: 'درباره‌ی شرکت', en: 'About the company' }, locale))}</p>
+      <h2>${esc(t({ fa: 'یک شرکت مادر، سه محصول', en: 'One parent, three products' }, locale))}</h2>
+      <p>${esc(
+        t(
+          { fa: 'ایران‌روم، اکسورا و بیدار از یک تیم بیرون آمده‌اند: همان مهندسان، همان زیرساخت داخلی، همان پشتیبانی. چیزی که در یکی جواب داده، به دو تای دیگر هم اضافه می‌شود.', en: 'IranRoom, Exsora and Bidar came out of one team: the same engineers, the same local infrastructure, the same support. What works in one of them gets added to the other two.' },
+          locale
+        )
+      )}</p>
       <dl class="ix-facts">
         <div><dt>${esc(t({ fa: 'دفتر', en: 'Office' }, locale))}</dt><dd>${esc(t(site.contact.address, locale))}</dd></div>
         <div><dt>${esc(t({ fa: 'تماس', en: 'Talk to us' }, locale))}</dt><dd dir="ltr">${esc(t(site.contact.phoneDisplay, locale))}</dd></div>
@@ -270,13 +254,11 @@ export function homePage(locale, assets) {
     }),
   ].join('\n');
 
-  const productListSchema = itemListSchema(
-    products.map((p) => ({
-      name: t(p.name, locale),
-      url: p.url,
-      description: t(p.pitch, locale),
-    }))
-  );
+  const productListSchema = itemListSchema(products.map((p) => ({
+    name: t(p.name, locale),
+    url: p.url,
+    description: t(p.pitch, locale),
+  })));
 
   return layout(
     {

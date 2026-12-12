@@ -140,11 +140,6 @@
     var scrollSelector = [
       '.scroll-in',
       '.reveal',
-      '.ix-mark',
-      '.ix-hero-chips',
-      '.ix-facts',
-      '.ix-industries',
-      '.ix-arch-frame',
       '.hero .eyebrow',
       '.hero h1',
       '.hero .lead',
@@ -176,10 +171,6 @@
       '.prose > blockquote',
     ].filter(Boolean).join(',');
 
-    // gate the hidden state on this class, not on .js: if anything below throws,
-    // the page must still show its content instead of blanking every section
-    document.documentElement.classList.add('scroll-in-on');
-
     var nodes = document.querySelectorAll(scrollSelector);
     var unique = [];
     var seen = typeof WeakSet === 'function' ? new WeakSet() : null;
@@ -209,7 +200,7 @@
     var hero = document.querySelector('.story-hero .story-shell') || document.querySelector('.hero > .container') || document.querySelector('.hero-grid');
     stagger(hero, '.story-kicker, h1, .story-hero-support, .story-price, .btn-row, .story-hero-actions, .check-list, .channel-pills, .story-scroll, .lead, .eyebrow', 80);
 
-    document.querySelectorAll('.grid, .price-grid, .process-list, .faq-list, .contact-options, .trust-grid, .ix-product-wall, .ix-agent-wall, .ix-steps').forEach(function (parent) {
+    document.querySelectorAll('.grid, .price-grid, .process-list, .faq-list, .contact-options, .trust-grid, .parallel-row').forEach(function (parent) {
       stagger(parent, null, 70);
     });
 

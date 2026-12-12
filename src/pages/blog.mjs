@@ -60,7 +60,7 @@ export function blogIndexPage(locale, assets, allPosts = posts) {
 <section class="section">
   <div class="container">
     ${categoryNav(locale)}
-    <div class="grid grid-2 tile-wall">${pagePosts.map((post) => postCard(locale, post)).join('\n')}</div>
+    <div class="grid grid-2">${pagePosts.map((post) => postCard(locale, post)).join('\n')}</div>
   </div>
 </section>
 ${ctaBand(locale, {
@@ -131,7 +131,7 @@ export function blogCategoryPage(locale, category, assets, allPosts = posts) {
 <section class="section">
   <div class="container">
     ${categoryNav(locale, category.slug)}
-    <div class="grid grid-2 tile-wall">${
+    <div class="grid grid-2">${
       items.length
         ? items.map((post) => postCard(locale, post)).join('\n')
         : `<p class="muted">${esc(t({ fa: 'به‌زودی در این دسته می‌نویسیم.', en: 'We are writing in this category soon.' }, locale))}</p>`
@@ -280,7 +280,7 @@ export function postPage(locale, post, assets, allPosts = posts) {
     <div class="section-head">
       <h2>${esc(t({ fa: 'خواندن بعدی', en: 'Read next' }, locale))}</h2>
     </div>
-    <div class="grid grid-2 tile-wall">${related.map((item) => postCard(locale, item)).join('\n')}</div>
+    <div class="grid grid-2">${related.map((item) => postCard(locale, item)).join('\n')}</div>
   </div>
 </section>
 <section class="section" id="audit">
