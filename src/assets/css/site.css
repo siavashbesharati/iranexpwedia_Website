@@ -69,16 +69,16 @@
   --space-6: 4.5rem;
   --space-7: 7rem;
 
-  /* Type scale — the display steps grow so a headline holds a light band by
-     itself now that no dark field is doing the work. */
+  /* Type scale — a headline has to hold a light band on its own, so the display
+     steps sit above the old ramp; the caps keep them readable on a desktop
+     instead of poster-sized. */
   --step--1: clamp(0.8rem, 0.78rem + 0.1vw, 0.87rem);
   --step-0: clamp(0.96rem, 0.93rem + 0.13vw, 1.06rem);
   --step-1: clamp(1.1rem, 1.05rem + 0.26vw, 1.26rem);
   --step-2: clamp(1.32rem, 1.18rem + 0.55vw, 1.62rem);
-  --step-3: clamp(1.7rem, 1.38rem + 1.1vw, 2.45rem);
-  --step-4: clamp(2.15rem, 1.6rem + 2.1vw, 3.5rem);
-  --step-5: clamp(2.7rem, 1.9rem + 3.4vw, 4.6rem);
-  --step-6: clamp(3.2rem, 2.05rem + 5.6vw, 6.2rem);
+  --step-3: clamp(1.6rem, 1.3rem + 0.9vw, 2.1rem);
+  --step-5: clamp(2.15rem, 1.3rem + 1.9vw, 2.9rem);
+  --step-6: clamp(2.1rem, 1.45rem + 2.3vw, 3.75rem);
 
   /* Radii — soft corners, still flat: separation comes from fills and
      hairlines, never from lift. */
