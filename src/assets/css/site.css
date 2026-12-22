@@ -2137,3 +2137,18 @@ ol {
     background: transparent;
   }
 }
+
+/* --- Ink band tokens ------------------------------------------------------
+   The AI-era sections invert the ground: a deep lapis fill instead of a lift.
+   Still flat — a boundary here is a change of fill plus a hairline. */
+
+:root {
+  --ink: #101a2b;
+  --ink-raise: #16233a;
+  --ink-line: #24344f;
+  --ink-line-strong: #33455f;
+  --ink-text: #eef2f8;
+  --ink-muted: #a8b6cd;
+  --ink-accent: #8fb0e8;
+  --ink-hot: #e07a4e;
+}

@@ -2138,6 +2138,21 @@ ol {
   }
 }
 
+/* --- Ink band tokens ------------------------------------------------------
+   The AI-era sections invert the ground: a deep lapis fill instead of a lift.
+   Still flat — a boundary here is a change of fill plus a hairline. */
+
+:root {
+  --ink: #101a2b;
+  --ink-raise: #16233a;
+  --ink-line: #24344f;
+  --ink-line-strong: #33455f;
+  --ink-text: #eef2f8;
+  --ink-muted: #a8b6cd;
+  --ink-accent: #8fb0e8;
+  --ink-hot: #e07a4e;
+}
+
 
 /* ==========================================================================
    landing.css — the corporate homepage (body.is-landing) and product pages.
@@ -2538,3 +2553,445 @@ ol {
   }
 }
 
+
+/* ==========================================================================
+   AI-era layer — hero mesh, ink bands, the operating loop, the business mesh.
+   Added on top of the tokens in site.css. Flat by contract: every boundary is
+   a fill change or a hairline, and all motion is stroke, opacity or rotation.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------- hero ---- */
+
+.ix-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+  gap: var(--space-4) var(--space-5);
+  align-items: center;
+}
+
+.ix-hero-copy {
+  max-inline-size: 31rem;
+}
+
+.ix-hero-graph {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-2);
+}
+
+.ix-hero-graph {
+  border-block-start: 3px solid var(--accent);
+}
+
+.ix-mesh-svg,
+.ix-loop-svg,
+.ix-business-svg {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+/* The live signal rail: what the mesh is actually fed from. */
+.ix-rail {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-3);
+  margin: var(--space-4) 0 0;
+  padding-block-start: var(--space-3);
+  border-block-start: var(--rule);
+  list-style: none;
+  font-size: var(--step--1);
+  color: var(--text-muted);
+}
+
+.ix-rail-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.ix-rail-dot {
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: 50%;
+  background: var(--success);
+  flex: none;
+  animation: ixBlink 2.8s ease-in-out infinite;
+}
+
+.ix-rail-item:nth-child(2) .ix-rail-dot { animation-delay: 0.35s }
+.ix-rail-item:nth-child(3) .ix-rail-dot { animation-delay: 0.7s }
+.ix-rail-item:nth-child(4) .ix-rail-dot { animation-delay: 1.05s }
+.ix-rail-item:nth-child(5) .ix-rail-dot { animation-delay: 1.4s }
+
+/* ---------------------------------------------------------------- ink ----- */
+
+.ix-ink {
+  background: var(--ink);
+  color: var(--ink-text);
+  border-block: 1px solid var(--ink-line);
+  padding-block: clamp(var(--space-6), 8vw, var(--space-7));
+}
+
+.ix-ink .eyebrow {
+  color: var(--ink-accent);
+}
+
+.ix-ink .eyebrow::before {
+  background: var(--ink-hot);
+}
+
+.ix-ink h2,
+.ix-ink h3 {
+  color: var(--ink-text);
+}
+
+.ix-ink .section-head p,
+.ix-ink .lead,
+.ix-ink .muted {
+  color: var(--ink-muted);
+}
+
+.ix-ink .btn-primary {
+  background: var(--ink-hot);
+  border-color: var(--ink-hot);
+  color: #14213a;
+}
+
+.ix-ink .btn-primary:hover {
+  background: #ea9066;
+  border-color: #ea9066;
+  color: #14213a;
+}
+
+.ix-ink .btn-secondary {
+  background: transparent;
+  border-color: var(--ink-line-strong);
+  color: var(--ink-text);
+}
+
+.ix-ink .btn-secondary:hover {
+  border-color: var(--ink-accent);
+  color: var(--ink-accent);
+}
+
+.ix-ink .link-arrow {
+  color: var(--ink-accent);
+}
+
+/* ------------------------------------------------------------- stats ------ */
+
+.ix-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  margin: var(--space-4) 0 0;
+  background: var(--ink-line);
+  border: 1px solid var(--ink-line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  list-style: none;
+  padding: 0;
+}
+
+.ix-stat {
+  background: var(--ink-raise);
+  padding: var(--space-3);
+}
+
+.ix-stat-num {
+  display: block;
+  font-size: var(--step-5);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--ink-text);
+  font-variant-numeric: tabular-nums;
+}
+
+.ix-stat-label {
+  display: block;
+  margin-block-start: 0.4rem;
+  font-size: var(--step--1);
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
+
+/* --------------------------------------------------------------- loop ---- */
+
+.ix-loop-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: var(--space-4) var(--space-5);
+  align-items: center;
+}
+
+.ix-loop-list {
+  display: grid;
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  background: var(--ink-line);
+  border: 1px solid var(--ink-line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  counter-reset: ixloop;
+}
+
+.ix-loop-item {
+  counter-increment: ixloop;
+  background: var(--ink);
+  padding: var(--space-2) var(--space-3);
+  display: grid;
+  gap: 0.25rem;
+}
+
+.ix-loop-item::before {
+  content: '0' counter(ixloop);
+  font-size: var(--step--1);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--ink-hot);
+  font-variant-numeric: tabular-nums;
+}
+
+.ix-loop-item h3 {
+  margin: 0;
+  font-size: var(--step-1);
+  font-weight: 700;
+}
+
+.ix-loop-item p {
+  margin: 0;
+  font-size: var(--step--1);
+  color: var(--ink-muted);
+  line-height: 1.7;
+}
+
+/* -------------------------------------------------------- capabilities --- */
+
+.ix-cap-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin-block-start: var(--space-4);
+}
+
+.ix-cap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-block-start: 3px solid var(--accent-soft);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  display: grid;
+  gap: 0.4rem;
+  align-content: start;
+  transition: border-color var(--dur) ease;
+}
+
+.ix-cap:hover {
+  border-block-start-color: var(--hot);
+}
+
+.ix-cap-idx {
+  font-size: var(--step--1);
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: var(--accent-mid);
+  font-variant-numeric: tabular-nums;
+}
+
+.ix-cap h3 {
+  margin: 0;
+  font-size: var(--step-1);
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.ix-cap p {
+  margin: 0;
+  font-size: var(--step--1);
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+/* ---------------------------------------------------------------- mesh --- */
+
+.ix-mesh-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: var(--space-4) var(--space-5);
+  align-items: center;
+}
+
+.ix-mesh-legend {
+  display: grid;
+  gap: 0.5rem;
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ix-mesh-legend li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.7rem;
+  align-items: start;
+  font-size: var(--step--1);
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.ix-mesh-legend b {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.ix-legend-key {
+  inline-size: 10px;
+  block-size: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-block-start: 0.5rem;
+}
+
+.ix-legend-key.is-live {
+  background: var(--success);
+}
+
+.ix-legend-key.is-hot {
+  background: var(--hot);
+}
+
+/* ------------------------------------------------------------ motion ----- */
+
+@keyframes ixPulse {
+  from { stroke-dashoffset: 0 }
+  to { stroke-dashoffset: -478 }
+}
+
+@keyframes ixSpoke {
+  from { stroke-dashoffset: 0 }
+  to { stroke-dashoffset: -72 }
+}
+
+@keyframes ixIgnite {
+  0%, 100% { opacity: 0.4 }
+  50% { opacity: 1 }
+}
+
+@keyframes ixBlink {
+  0%, 100% { opacity: 0.35 }
+  50% { opacity: 1 }
+}
+
+@keyframes ixHalo {
+  0%, 100% { opacity: 0.85 }
+  50% { opacity: 0.2 }
+}
+
+@keyframes ixSpin {
+  to { transform: rotate(360deg) }
+}
+
+.ix-pulse {
+  animation: ixPulse 5.4s linear infinite;
+  animation-delay: var(--d, 0s);
+}
+
+.ix-spoke {
+  animation: ixSpoke 2.6s linear infinite;
+  animation-delay: var(--d, 0s);
+}
+
+.ix-ignite {
+  animation: ixIgnite 3.6s ease-in-out infinite;
+}
+
+.ix-ignite-1 { animation-delay: 0.5s }
+.ix-ignite-2 { animation-delay: 1s }
+.ix-ignite-3 { animation-delay: 1.5s }
+.ix-ignite-4 { animation-delay: 2s }
+
+.ix-ring-spin {
+  animation: ixSpin 64s linear infinite;
+}
+
+.ix-ring-spin.is-rtl {
+  animation-direction: reverse;
+}
+
+.ix-halo {
+  animation: ixHalo 4.4s ease-in-out infinite;
+}
+
+/* ---------------------------------------------------------- responsive --- */
+
+@media (max-width: 1040px) {
+  .ix-hero-grid,
+  .ix-loop-grid,
+  .ix-mesh-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ix-hero-copy {
+    max-inline-size: none;
+  }
+
+  .ix-hero-graph {
+    max-inline-size: 620px;
+  }
+
+  .ix-cap-grid,
+  .ix-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .ix-cap-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* The graph scales to roughly half its design size here, which would drop its
+     labels under 8px. The signal rail above already names every channel. */
+  .ix-mesh-text {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ix-pulse,
+  .ix-spoke,
+  .ix-ignite,
+  .ix-halo,
+  .ix-rail-dot,
+  .ix-ring-spin {
+    animation: none;
+  }
+
+  .ix-ignite,
+  .ix-halo,
+  .ix-rail-dot {
+    opacity: 1;
+  }
+}
+
+/* Unverified metrics have to stay readable on the ink band. */
+.ix-ink .placeholder-value {
+  color: #eba06e;
+}
+
+.ix-loop-svg {
+  max-inline-size: 460px;
+  margin-inline: auto;
+}
+
+.ix-business-svg {
+  max-inline-size: 620px;
+  margin-inline: auto;
+}
